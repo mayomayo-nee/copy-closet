@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy Closet | Cute Symbols & Kaomoji</title>
+<meta name="description" content="Discover cute symbols, kaomoji, emoji combos and aesthetic dividers. Tap to copy your favorites.">
+<style>
+*{box-sizing:border-box}
+:root{
+--green:#043826;
+--pink:#EC839E;
+--cream:#fff9f0;
+}
+body{
+margin:0;
+background:var(--cream);
+color:var(--green);
+font-family:Arial,sans-serif;
+}
+header{
+background:var(--green);
+color:var(--pink);
+text-align:center;
+padding:36px 12px 30px;
+}
+.brand{
+font-family:Georgia,serif;
+font-size:clamp(36px,10vw,76px);
+font-weight:bold;
+letter-spacing:-2px;
+line-height:1;
+margin:12px 0;
+}
+.eyebrow{
+font-size:10px;
+letter-spacing:4px;
+}
+.tagline{
+font-family:Georgia,serif;
+font-style:italic;
+font-size:14px;
+}
+main{
+max-width:900px;
+margin:auto;
+padding:20px 16px;
+}
+.intro{
+text-align:center;
+font-family:Georgia,serif;
+font-size:17px;
+line-height:1.6;
+}
+input{
+width:100%;
+padding:15px;
+border:1px solid var(--green);
+border-radius:8px;
+background:white;
+color:var(--green);
+font-size:16px;
+}
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:20px 0;
+}
+button{
+font:inherit;
+cursor:pointer;
+color:var(--green);
+}
+.tab{
+border:1px solid var(--green);
+border-radius:30px;
+padding:9px 14px;
+background:transparent;
+font-size:12px;
+}
+.tab.active{
+background:var(--green);
+color:var(--pink);
+}
+h2{
+font-family:Georgia,serif;
+font-size:26px;
+margin-bottom:6px;
+}
+.hint{
+font-size:12px;
+opacity:.7;
+margin-bottom:18px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+.card{
+position:relative;
+border:1px solid #dfcfc4;
+border-radius:10px;
+background:#fff;
+overflow:hidden;
+}
+.copy{
+width:100%;
+min-height:110px;
+padding:30px 8px 18px;
+border:0;
+background:transparent;
+font-size:19px;
+overflow-wrap:anywhere;
+}
+.heart{
+position:absolute;
+top:5px;
+right:7px;
+border:0;
+background:transparent;
+font-size:22px;
+color:#bd5575;
+}
+#toast{
+position:fixed;
+bottom:24px;
+left:50%;
+transform:translateX(-50%);
+background:var(--green);
+color:var(--pink);
+padding:12px 24px;
+border-radius:30px;
+opacity:0;
+pointer-events:none;
+transition:.2s;
+z-index:10;
+}
+footer{
+background:var(--green);
+color:var(--pink);
+text-align:center;
+padding:28px;
+margin-top:30px;
+font-family:Georgia,serif;
+}
+@media(min-width:650px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">THE LITTLE DIGITAL BOUTIQUE</div>
+<div class="brand">Copy Closet</div>
+<div class="tagline">Little things to make your words prettier.</div>
+<div>୨୧ ─── ♡ ─── ୨୧</div>
+</header>
+
+<main>
+<p class="intro">
+A little closet full of cute things.<br>
+Pick it, copy it, make it yours.
+</p>
+
+<input id="search" type="search"
+placeholder="Search cute things...">
+
+<nav id="tabs"></nav>
+<h2 id="heading">All treasures</h2>
+<p class="hint">Tap to copy · ♡ to save</p>
+<div class="grid" id="grid"></div>
+</main>
+
+<footer>
+Copy Closet<br>
+<small>Made for the little things you love.</small>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+const data={
+"Kaomoji":[
+"꒰ᐢ. .ᐢ꒱","(˶ᵔ ᵕ ᵔ˶)","(｡•́‿•̀｡)",
+"૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა","(˶˃ ᵕ ˂˶)","(づ˶•༝•˶)づ",
+"ʕ•ᴥ•ʔ","(,,>﹏<,,)","(๑˃ᴗ˂)ﻭ",
+"(´｡• ᵕ •｡`)","(˘͈ ᵕ ˘͈♡)","(╥﹏╥)"
+],
+"Symbols":[
+"౨ৎ","𐙚","୨୧","♡","✿","❀",
+"𓍢ִ໋","✧","⋆","𓆩♡𓆪","ᥫ᭡","ꕤ",
+"ꔫ","༘","ෆ","𓂃","❦","☾"
+],
+"Emoji Combos":[
+"🩰🦢🪞🎀","🍓🧺🌷","🕯️📜🗝️",
+"🧸🍪🥛","🍒💌🎀","🐇🌿🌼",
+"🪻🫖📖","🌙🕯️🪐","🍰🍓☕",
+"🦌🍄🌲","🪞🕊️🤍","🐚🫧🪼"
+],
+"Dividers":[
+"─── ୨୧ ───",
+"୨୧ ┈┈┈┈ ୨୧",
+"⋆｡°✩────✩°｡⋆",
+"♡ ───── ♡",
+"✿ ── ✿ ── ✿",
+"· · ── ꒰ა ♡ ໒꒱ ── · ·",
+"⊹ ࣪ ˖ ───── ˖ ࣪ ⊹",
+"˚₊‧────‧₊˚"
+],
+"Text Deco":[
+"˚₊‧꒰ა ♡ ໒꒱ ‧₊˚",
+"୨୧ ˚｡⋆",
+"⋆ ˚｡⋆୨୧˚",
+"𓂃 ࣪˖ ִֶָ𐀔",
+"♡₊˚ 🦢・₊✧",
+"⊹ ࣪ ˖",
+"꒰ა ♡ ໒꒱",
+"˚ ༘♡ ⋆｡˚"
+]
+};
+
+function load(key){
+try{
+return JSON.parse(localStorage.getItem(key))||[];
+}catch(e){return []}
+}
+function save(key,value){
+try{
+localStorage.setItem(key,JSON.stringify(value));
+}catch(e){}
+}
+
+let favorites=load("cc-favorites");
+let recent=load("cc-recent");
+let current="All";
+
+const tabs=["All",...Object.keys(data),"Favorites","Recent"];
+
+function drawTabs(){
+const nav=document.getElementById("tabs");
+nav.replaceChildren();
+tabs.forEach(name=>{
+const b=document.createElement("button");
+b.className="tab"+(current===name?" active":"");
+b.textContent=name;
+b.onclick=()=>{
+current=name;
+drawTabs();
+render();
+};
+nav.appendChild(b);
+});
+}
+
+function render(){
+const grid=document.getElementById("grid");
+const q=document.getElementById("search").value.toLowerCase().trim();
+document.getElementById("heading").textContent=
+current==="All"?"All treasures":current;
+
+let items=[];
+if(current==="All"){
+items=Object.values(data).flat();
+}else if(current==="Favorites"){
+items=favorites;
+}else if(current==="Recent"){
+items=recent;
+}else{
+items=data[current]||[];
+}
+
+items=items.filter(t=>{
+const category=Object.keys(data).find(k=>data[k].includes(t))||"";
+return (t+" "+category).toLowerCase().includes(q);
+});
+
+grid.replaceChildren();
+
+if(!items.length){
+grid.textContent="No treasures found yet ♡";
+return;
+}
+
+items.forEach(t=>{
+const card=document.createElement("div");
+card.className="card";
+
+const copy=document.createElement("button");
+copy.className="copy";
+copy.textContent=t;
+copy.onclick=()=>copyText(t);
+
+const heart=document.createElement("button");
+heart.className="heart";
+heart.textContent=favorites.includes(t)?"♥":"♡";
+heart.setAttribute("aria-label","Toggle favorite");
+heart.onclick=()=>{
+favorites=favorites.includes(t)?
+favorites.filter(x=>x!==t):[t,...favorites];
+save("cc-favorites",favorites);
+render();
+};
+
+card.append(copy,heart);
+grid.appendChild(card);
+});
+}
+
+let timer;
+function notify(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.style.opacity="1";
+clearTimeout(timer);
+timer=setTimeout(()=>toast.style.opacity="0",1600);
+}
+
+async function copyText(t){
+try{
+await navigator.clipboard.writeText(t);
+recent=[t,...recent.filter(x=>x!==t)].slice(0,50);
+save("cc-recent",recent);
+notify("Copied! ♡");
+if(current==="Recent")render();
+}catch(e){
+notify("Copy unavailable. Please try again.");
+}
+}
+
+document.getElementById("search")
+.addEventListener("input",render);
+
+drawTabs();
+render();
+</script>
+</body>
+</html>
