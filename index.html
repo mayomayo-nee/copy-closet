@@ -209,6 +209,9 @@ footer small {display:block;font-size:10px;letter-spacing:.18em}
 .boutique{margin-top:8px;font:400 11px/14px Arial,sans-serif;letter-spacing:.2em}
 header:before,header:after{top:calc(50% - 11px)}
 footer{text-transform:none}
+#styles{margin:0 0 14px;padding:9px 12px;border:1px solid var(--green);background:var(--cream);color:var(--green);border-radius:8px;font:16px Arial,sans-serif;max-width:100%}
+.card.divider{grid-column:span 2}
+.divider .copy{line-height:1.9;min-height:92px;font-size:clamp(14px,4.3vw,18px);padding:31px 7px 19px}
 </style></head>
 <body>
 <header>
@@ -219,6 +222,7 @@ footer{text-transform:none}
 <main>
 <label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="search" type="search"></label>
 <nav id="tabs"></nav>
+<select id="styles" hidden></select>
 <div class="shelf"><h2 id="heading"></h2><p class="hint"></p></div>
 <div class="grid" id="grid"></div>
 </main>
@@ -232,43 +236,174 @@ Copy Closet<br>
 
 <script>
 const data={
-"Kaomoji":[
-"꒰ᐢ. .ᐢ꒱","(˶ᵔ ᵕ ᵔ˶)","(｡•́‿•̀｡)",
-"૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა","(˶˃ ᵕ ˂˶)","(づ˶•༝•˶)づ",
-"ʕ•ᴥ•ʔ","(,,>﹏<,,)","(๑˃ᴗ˂)ﻭ",
-"(´｡• ᵕ •｡`)","(˘͈ ᵕ ˘͈♡)","(╥﹏╥)"
-],
-"Symbols":[
-"౨ৎ","𐙚","୨୧","♡","✿","❀",
-"𓍢ִ໋","✧","⋆","𓆩♡𓆪","ᥫ᭡","ꕤ",
-"ꔫ","༘","ෆ","𓂃","❦","☾"
-],
-"Emoji Combos":[
-"🩰🦢🪞🎀","🍓🧺🌷","🕯️📜🗝️",
-"🧸🍪🥛","🍒💌🎀","🐇🌿🌼",
-"🪻🫖📖","🌙🕯️🪐","🍰🍓☕",
-"🦌🍄🌲","🪞🕊️🤍","🐚🫧🪼"
-],
-"Dividers":[
-"─── ୨୧ ───",
-"୨୧ ┈┈┈┈ ୨୧",
-"⋆｡°✩────✩°｡⋆",
-"♡ ───── ♡",
-"✿ ── ✿ ── ✿",
-"· · ── ꒰ა ♡ ໒꒱ ── · ·",
-"⊹ ࣪ ˖ ───── ˖ ࣪ ⊹",
-"˚₊‧────‧₊˚"
-],
-"Text Deco":[
-"˚₊‧꒰ა ♡ ໒꒱ ‧₊˚",
-"୨୧ ˚｡⋆",
-"⋆ ˚｡⋆୨୧˚",
-"𓂃 ࣪˖ ִֶָ𐀔",
-"♡₊˚ 🦢・₊✧",
-"⊹ ࣪ ˖",
-"꒰ა ♡ ໒꒱",
-"˚ ༘♡ ⋆｡˚"
-]
+ "Kaomoji": [
+  "꒰ᐢ. .ᐢ꒱",
+  "(˶ᵔ ᵕ ᵔ˶)",
+  "(｡•́‿•̀｡)",
+  "૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა",
+  "(˶˃ ᵕ ˂˶)",
+  "(づ˶•༝•˶)づ",
+  "ʕ•ᴥ•ʔ",
+  "(,,>﹏<,,)",
+  "(๑˃ᴗ˂)ﻭ",
+  "(´｡• ᵕ •｡`)",
+  "(˘͈ ᵕ ˘͈♡)",
+  "(╥﹏╥)"
+ ],
+ "Symbols": [
+  "౨ৎ",
+  "𐙚",
+  "୨୧",
+  "♡",
+  "✿",
+  "❀",
+  "𓍢ִ໋",
+  "✧",
+  "⋆",
+  "𓆩♡𓆪",
+  "ᥫ᭡",
+  "ꕤ",
+  "ꔫ",
+  "༘",
+  "ෆ",
+  "𓂃",
+  "❦",
+  "☾"
+ ],
+ "Emoji Combos": [
+  "🩰🦢🪞🎀",
+  "🍓🧺🌷",
+  "🕯️📜🗝️",
+  "🧸🍪🥛",
+  "🍒💌🎀",
+  "🐇🌿🌼",
+  "🪻🫖📖",
+  "🌙🕯️🪐",
+  "🍰🍓☕",
+  "🦌🍄🌲",
+  "🪞🕊️🤍",
+  "🐚🫧🪼"
+ ],
+ "Dividers": [
+  "─── ୨୧ ───",
+  "୨୧ ┈┈┈┈ ୨୧",
+  "⋆｡°✩────✩°｡⋆",
+  "♡ ───── ♡",
+  "✿ ── ✿ ── ✿",
+  "· · ── ꒰ა ♡ ໒꒱ ── · ·",
+  "⊹ ࣪ ˖ ───── ˖ ࣪ ⊹",
+  "˚₊‧────‧₊˚",
+  "──────────────",
+  "━━━━━━━━━━━━",
+  "┈┈┈┈┈┈┈┈┈┈┈┈",
+  "┄┄┄┄┄┄┄┄┄┄",
+  "═══════",
+  "─ ─ ─ ─ ─ ─ ─",
+  "─── ┄┄ ───",
+  "╶─────╴╶─────╴",
+  "⎯⎯⎯ ⎯ ⎯⎯⎯",
+  "╰──────────╯",
+  "· · · · · · · · · · ·",
+  "• ─── • ─── •",
+  "⋯ ⋯ ⋯ ⋯ ⋯",
+  "°。°。°。°。°。",
+  "◦•●◉●•◦•●◉●•◦",
+  "┈・┈・┈・┈・┈",
+  "○ ┄ ○ ┄ ○ ┄ ○",
+  "˙·٠•● • ٠ • ●•٠·˙",
+  "••┈┈┈┈┈┈••",
+  "∙ ∘ ∙ ∘ ∙ ∘ ∙ ∘ ∙",
+  "──── ♡ ────",
+  "♥︎·.·´¯`·.·♥︎·.·´¯`·.·♥︎",
+  "♡･ﾟ:*:･ﾟ♡･ﾟ:*:･ﾟ♡",
+  "┈┈ ෆ ┈┈ ෆ ┈┈",
+  "୨♡୧ ───── ୨♡୧",
+  "꒰ა ── ♡ ── ໒꒱",
+  "ღ .:*・゜♡゜・*:. ღ",
+  "⊹ ࣪ ˖ 𓆩♡𓆪 ˖ ࣪ ⊹",
+  "❥ ┄┄┄┄┄┄┄ ❥",
+  "♡₊˚・₊♡₊・˚₊♡",
+  "୨୧ ── ୨୧ ── ୨୧",
+  "┈┈┈ ౨ৎ ┈┈┈",
+  "𐙚 ˚｡⋆ ─── ⋆｡˚ 𐙚",
+  "୨ ─────── ୧",
+  "꒰ა ♡ ໒꒱ ┈ ꒰ა ♡ ໒꒱",
+  "┊͙ ୨୧ ┊͙ ୨୧ ┊͙ ୨୧ ┊͙",
+  "ꔫ ── · · ── ꔫ",
+  "୨୧⋆｡˚ ┊ ˚｡⋆୨୧",
+  "⊱ ───── ౨ৎ ───── ⊰",
+  "⋆ ˚｡⋆୨୧⋆ ˚｡⋆",
+  "✿❀✿❀✿❀✿❀✿",
+  "─── ⚘ ───",
+  "❁ .｡.:*:.｡. ❁ .｡.:*:.｡. ❁",
+  "✾ ┈ ✾ ┈ ✾ ┈ ✾",
+  "ꕤ 𓂃 𓈒𓏸 𓂃 ꕤ",
+  "❀༉‧₊˚. ── .˚₊‧༉❀",
+  "✽・:..｡o○ ○o｡..:・✽",
+  "❋ ── ❊ ── ❋",
+  "❦ ┄┄ ❁ ┄┄ ❦",
+  "𓆸 ⋆｡˚ 𓇬 ˚｡⋆ 𓆸",
+  "✦ ─── ✧ ─── ✦",
+  "⋆⁺₊⋆ ☾⋆⁺₊⋆",
+  "★彡・・・・・・・ミ★",
+  "☽ ┈┈ ⭒ ┈┈ ☾",
+  "✩°｡⋆⸜ ✮ ⸝⋆｡°✩",
+  "⋆｡ﾟ☁︎｡⋆｡ ﾟ☾ ﾟ｡⋆",
+  "⭑･ﾟﾟ･*:༅｡.｡༅:*ﾟ:*:✼",
+  "✧˖° ───── °˖✧",
+  "⊹₊ ⋆ ✴︎ ⋆ ₊⊹",
+  "☆。*。☆。*。☆。*。☆",
+  "༺═────────═༻",
+  "╭──── ❦ ────╮",
+  "⊱ ──── ෴ ──── ⊰",
+  "◇──◆──◇──◆──◇",
+  "┉┅━ ❧ ━┅┉",
+  "ஓ๑♡๑ஓ ── ஓ๑♡๑ஓ",
+  "꧁───────꧂",
+  "═╡ ✥ ╞═",
+  "❖ ━━━ ⟡ ━━━ ❖",
+  "༶•┈┈୨ ❀ ୧┈┈•༶",
+  "～＊～＊～＊～＊～",
+  "〰︎〰︎〰︎〰︎〰︎〰︎",
+  "⌒⌒⌒⌒⌒⌒⌒⌒",
+  "﹏﹏﹏﹏﹏﹏﹏﹏",
+  "∿∿∿ 𓇼 ∿∿∿",
+  "︵‿︵‿୨♡୧‿︵‿︵",
+  "༄ ⋆｡˚ 𓆝 𓆟 𓆞 ˚｡⋆ ༄",
+  "｡･:*:･ﾟ’☆,｡･:*:･ﾟ’",
+  "∴∵∴∵∴∵∴∵∴",
+  "~・~・~・~・~・~",
+  "🍒 ┈┈ 🍒 ┈┈ 🍒",
+  "🩰 ୨୧ ───── ୨୧ 🩰",
+  "🦢 𓂃 𓈒𓏸 ♡ 𓏸𓈒 𓂃 🦢",
+  "☕️ 𓂃 🍪 𓂃 ☕️",
+  "🪞 ── 🎀 ── 🪞",
+  "🗝️ ⋆｡˚ ✧ ˚｡⋆ 🕯️",
+  "🍓・🍰・🍓・🍰・🍓",
+  "🐩 ┈┈ 🐾 ┈┈ 🐩",
+  "🌷 ˚₊‧ ꒰ა ♡ ໒꒱ ‧₊˚ 🌷",
+  "🧵 ⌇ ┄┄ ✂︎ ┄┄ ⌇ 🧵",
+  "☻̥̥̥̥☻͙͙☻̥̥̥ღ☻͙͙͙͙ღ☻̥̥☻̥̥̥̥☻͙͙",
+  "♡⃛⋆⁺₊♡⃛⋆⁺₊♡⃛⋆⁺₊♡⃛",
+  "✿̥͙・❀̥͙・✿̥͙・❀̥͙・✿̥͙",
+  "☺︎︎꙳⋆☻꙳⋆☺︎︎꙳⋆☻꙳⋆☺︎︎",
+  "⋆̩☂︎*̣̩⋆̩⋆̩☂︎*̣̩⋆̩⋆̩☂︎*̣̩",
+  "꒰ঌ ﾟ･*:.｡.♡.｡.:*･ﾟ ໒꒱",
+  "୨୧̥͙┈┈♡̷̷̷┈┈୨୧̥͙",
+  "❁⃘*.ﾟ❁⃘*.ﾟ❁⃘*.ﾟ❁⃘",
+  "☻͙༓☻̥༓ღ༓☻̥༓☻͙",
+  "✧̥⁺˚*･༓☾༓･*˚⁺✧̥"
+ ],
+ "Text Deco": [
+  "˚₊‧꒰ა ♡ ໒꒱ ‧₊˚",
+  "୨୧ ˚｡⋆",
+  "⋆ ˚｡⋆୨୧˚",
+  "𓂃 ࣪˖ ִֶָ𐀔",
+  "♡₊˚ 🦢・₊✧",
+  "⊹ ࣪ ˖",
+  "꒰ა ♡ ໒꒱",
+  "˚ ༘♡ ⋆｡˚"
+ ]
 };
 
 function load(key){
@@ -304,7 +439,22 @@ drawTabs();render();
 }
 document.getElementById('ja').onclick=()=>language(true);
 document.getElementById('en').onclick=()=>language(false);
+const styles=document.getElementById('styles');
+const themes=['Simple シンプル','Dots ドット','Hearts ハート','Ribbons リボン','Flowers 花','Stars 星・月','Vintage アンティーク','Waves 波線','Emoji 絵文字','Special 特殊系'];
+const themeMap=new Map(data.Dividers.map((t,i)=>[t,i<8?[3,3,5,2,4,2,5,5][i]:Math.floor((i-8)/10)]));
+let selected=-1;
+styles.onchange=()=>{selected=Number(styles.value);render()};
 function drawTabs(){
+styles.hidden=current!=='Dividers';
+styles.setAttribute('aria-label',jp?'飾り線の種類':'Divider style');
+styles.replaceChildren();
+[jp?'すべての飾り線':'All dividers',...themes.map(t=>t.split(' ')[jp?1:0])].forEach((label,i)=>{
+const o=document.createElement('option');
+o.value=String(i-1);
+o.textContent=label+' ('+(i===0?themeMap.size:[...themeMap.values()].filter(x=>x===i-1).length)+')';
+styles.appendChild(o);
+});
+styles.value=String(selected);
 const nav=document.getElementById("tabs");
 nav.replaceChildren();
 tabs.forEach(name=>{
@@ -313,7 +463,7 @@ b.className="tab"+(current===name?" active":"");
 b.textContent=nameOf(name);
 b.setAttribute('aria-pressed',String(current===name));
 b.onclick=()=>{
-current=name;
+if(current!==name)selected=-1;current=name;
 drawTabs();
 render();
 };
@@ -340,7 +490,9 @@ items=data[current]||[];
 
 items=items.filter(t=>{
 const category=Object.keys(data).find(k=>data[k].includes(t))||"";
-return (t+" "+category+" "+labels[tabs.indexOf(category)]+(category==="Symbols"?" 記号":"")).toLowerCase().includes(q);
+const theme=themeMap.get(t);
+if(current==='Dividers' && selected!==-1 && theme!==selected)return false;
+return (t+" "+(themes[theme]||"")+" "+category+" "+labels[tabs.indexOf(category)]+(category==="Symbols"?" 記号":"")).toLowerCase().includes(q);
 });
 
 grid.replaceChildren();
@@ -352,7 +504,7 @@ return;
 
 items.forEach(t=>{
 const card=document.createElement("div");
-card.className="card";
+card.className=themeMap.has(t)?"card divider":"card";
 
 const copy=document.createElement("button");
 copy.className="copy";
