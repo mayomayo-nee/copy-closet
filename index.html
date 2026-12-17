@@ -218,6 +218,10 @@ footer{text-transform:none}
 .card.face .copy{font-size:clamp(15px,4.3vw,18px);white-space:pre-wrap}
 .card.face.long .copy{font-size:14px}
 :lang(ja) .tab{overflow-wrap:anywhere}
+.tab.cinema{grid-column:1/-1;flex-basis:100%;font-size:11px;letter-spacing:.16em;border-style:dashed;min-height:36px}
+.tab.cinema:not(.active){background:#ec839e20}
+#filmnote{font-size:12px;line-height:1.6;margin:0 0 12px;text-align:center}
+#styles{width:100%;text-overflow:ellipsis}
 </style></head>
 <body>
 <header>
@@ -229,6 +233,7 @@ footer{text-transform:none}
 <label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="search" type="search"></label>
 <nav id="tabs"></nav>
 <select id="styles" hidden></select>
+<p id="filmnote" hidden></p>
 <div class="shelf"><h2 id="heading"></h2><p class="hint"></p></div>
 <div class="grid" id="grid"></div><button id="more" hidden></button>
 </main>
@@ -258,9 +263,9 @@ let favorites=load("cc-favorites");
 let recent=load("cc-recent");
 let current="All";
 
-const tabs=["All",...Object.keys(data),"Favorites","Recent"];
+const tabs=["All",...Object.keys(data),"Favorites","Recent","Movies"];
 
-const labels=['すべて','顔文字','特殊文字','絵文字コンボ','飾り線','文字飾り','♡ お気に入り','履歴'];
+const labels=['すべて','顔文字','特殊文字','絵文字コンボ','飾り線','文字飾り','♡ お気に入り','履歴','映画モチーフ'];
 const nameOf=n=>jp?labels[tabs.indexOf(n)]:n==='Favorites'?'♡ Favorites':n;
 let jp=load('cc-language')==='ja';
 function language(j){
@@ -287,21 +292,42 @@ for(const [category,values] of Object.entries(data)){
  catalog.set(text,{category,group,words});
  });
 }
+const films=[[["Coraline", "コララインとボタンの魔女", "コララインとボタンの魔女 ボタン目 ぼたん 鍵 blue hair button eyes other mother beldam sewing 裁縫"], {"Symbols": ["⊗", "⊛", "⊚", "⦿"], "Kaomoji": ["(⊗‿⊗)", "(⊗﹏⊗)", "(⊗_⊗)", "(⊛ᴗ⊛)", "(⊚‿⊚)", "(⊗ｰ⊗)", "( ◉‿◉ )", "╭(⊗⌣⊗)╮"], "Emoji Combos": ["🟡🧥🌧️🗝️", "🐈‍⬛🪡🧵🌙", "🗝️🚪🌀🐈‍⬛", "🪡⊗🧵⊗🪡", "💙🌼🐈‍⬛🗝️", "🕷️🕸️🪡🌑", "🩷🏠🌲🌧️", "🐁🎺🎪🥁"], "Dividers": ["⊗ ┄┄┄ 🪡 ┄┄┄ ⊗", "🕸️ ── ⊗‿⊗ ── 🕸️", "✧･ﾟ: *✧･ﾟ:⊗･ﾟ✧*:･ﾟ✧", "✂︎ ┈ ⊗ ┈ ⊗ ┈ ✂︎"]}], [["Corpse Bride", "コープスブライド", "ティム・バートンのコープスブライド コープス・ブライド エミリー 青い蝶 花嫁 butterfly wedding blue Emily Victor"], {"Kaomoji": ["ʚ(˘̩‿˘̩)ɞ", "(◌﹏◕)🥀", "(˘͈ᵕ˘͈)っ💍", "(×‿◕)♡"], "Emoji Combos": ["🦋💀💐", "🌙🥀💍🦋", "🎹🕯️🤍🩵", "🐕🦴💙", "💀🎺🎷🎶", "👰‍♀️🌲❄️🕯️"], "Dividers": ["🥀 ┈┈ ♡♱♡ ┈┈ 🥀", "⋆｡˚ 🦋 ── 💍 ── 🦋 ˚｡⋆"]}], [["Fantastic Mr. Fox", "ファンタスティック Mr.FOX", "ファンタスティック・ミスター・フォックス ファンタスティックMr.FOX fantastic mr fox キツネ きつね りんご 秋 apple cider autumn wes anderson"], {"Kaomoji": ["ฅ(ᐢ•̀ᴥ•́ᐢ)ฅ", "ᐠ(•̀ᴗ•́)っ🍎", "🦊(¬‿¬)✧", "ᐢᵔᴥᵔᐢ🍂"], "Emoji Combos": ["🦊🍎🍂", "🦊👔📻🌳", "🍏🍎🧃🛵", "🐔🦆🍏🦊", "🐺✊🏔️", "🦊🦡⛏️🌱"], "Dividers": ["🍎 ┄┄ 🦊 ┄┄ 🍎", "❦ ── 🍂 ⋆ 🍁 ── ❦"]}], [["Isle of Dogs", "犬ヶ島", "犬ケ島 犬が島 いぬがしま 犬 アタリ チーフ スポッツ atari spots chief sushi pilot wes anderson"], {"Kaomoji": ["U •̀ᴥ•́ Uゞ", "▽•̀ェ•́▽✈︎", "∪˘ᴥ˘∪🦴", "੯‧̀͡⬮🐾"], "Emoji Combos": ["🐕🗑️🍣", "🛩️🧑‍✈️🐕🔍", "🐾🏝️🗾", "🐕📻⚙️", "🥁🐕‍🦺🐕🥁", "🍱🥢🐾"], "Dividers": ["🐾 ┄┄ ✈︎ ┄┄ 🐾", "∪･ᴥ･∪ ── 🦴 ── ∪･ᴥ･∪"]}], [["The Nightmare Before Christmas", "ナイトメアー・ビフォア・クリスマス", "ナイトメアビフォアクリスマス ナイトメアー・ビフォア・クリスマス ナイトメア・ビフォア・クリスマス ジャック サリー ゼロ ハロウィン Jack Sally Zero pumpkin halloween"], {"Kaomoji": ["(●╎‿╎●)", "(◉╳◉)🪡", "☠︎(•̀⌣•́)🎩", "໒(•́ᴥ•̀)७🎃"], "Emoji Combos": ["🎃🌙🎄", "💀🎩🦇🌕", "🪡🧵🥀🩵", "👻🐶🔴🎃", "🎲🪲🎰🌙", "🎅🛷💀🎁"], "Dividers": ["☾ ── 🎃 ⋆ 🎄 ── ☽", "╳┄╳┄ 🪡 ♡ 🪡 ┄╳┄╳"]}]];
+const movieItems=[];
+const filmGroups={};
+for(const [movie,[titles,sets]] of films.entries()){
+ for(const [category,values] of Object.entries(sets)){
+  if(!(category in filmGroups)){
+   filmGroups[category]=groups[category][1].length;
+   groups[category][1].push(['Movies','映画モチーフ','映画']);
+  }
+  for(const text of values){
+   const words=[text,text.includes('🐈')?'黒猫 cat ねこ':'',category,labels[tabs.indexOf(category)],...titles,'映画モチーフ movie cinema film stop motion ストップモーション パペット',category==='Symbols'?'記号':category==='Emoji Combos'?'絵文字セット':''].join(' ').toLowerCase();
+   catalog.set(text,{category,group:filmGroups[category],movie,words});
+   movieItems.push(text);
+  }
+  data[category].push(...values);
+ }
+}
 const more=document.getElementById('more');
 const batch=48;
 let limit=batch,selected=-1;
 more.onclick=()=>{limit+=batch;render(true)};
 styles.onchange=()=>{selected=Number(styles.value);render()};
 function drawTabs(){
-styles.hidden=!groups[current];
-styles.setAttribute('aria-label',jp?'種類で絞り込む':'Filter by style');
+const cinema=current==='Movies';
+const note=document.getElementById('filmnote');
+note.hidden=!cinema;
+note.textContent=jp?'映画のモチーフで楽しむ、非公式のファンコレクション':'An unofficial collection inspired by stop-motion films';
+styles.hidden=!cinema&&!groups[current];
+styles.setAttribute('aria-label',cinema?(jp?'作品を選ぶ':'Choose a film'):(jp?'種類で絞り込む':'Filter by style'));
 styles.replaceChildren();
-if(groups[current]){
- const names=groups[current][1].map(t=>t[jp?1:0]);
- [jp?'すべての'+nameOf(current):'All '+current.toLowerCase(),...names].forEach((label,i)=>{
+if(cinema||groups[current]){
+ const names=(cinema?films.map(f=>f[0]):groups[current][1]).map(t=>t[jp?1:0]);
+ [cinema?(jp?'全作品':'All films'):(jp?'すべての'+nameOf(current):'All '+current.toLowerCase()),...names].forEach((label,i)=>{
  const option=document.createElement('option');
  option.value=String(i-1);
- const count=data[current].filter(t=>!i||catalog.get(t).group===i-1).length;
+ const count=(cinema?movieItems:data[current]).filter(t=>!i||catalog.get(t)[cinema?'movie':'group']===i-1).length;
  option.textContent=label+' ('+count+')';
  styles.appendChild(option);
  });
@@ -312,7 +338,8 @@ nav.replaceChildren();
 tabs.forEach(name=>{
 const b=document.createElement("button");
 b.className="tab"+(current===name?" active":"");
-b.textContent=nameOf(name);
+if(name==='Movies')b.className+=' cinema';
+b.textContent=name==='Movies'?'✧  '+(jp?'映画モチーフ':'Movie collection')+'  ✧':nameOf(name);
 b.setAttribute('aria-pressed',String(current===name));
 b.onclick=()=>{
 if(current!==name){selected=-1;document.getElementById("search").value="";}current=name;
@@ -333,6 +360,8 @@ current==="All"?(jp?"すべての素材":"All treasures"):nameOf(current);
 let items=[];
 if(current==="All"){
 items=Object.values(data).flat();
+}else if(current==='Movies'){
+items=movieItems;
 }else if(current==="Favorites"){
 items=favorites;
 }else if(current==="Recent"){
@@ -341,11 +370,12 @@ items=recent;
 items=data[current]||[];
 }
 
+const normalizeTitle=x=>x.normalize('NFKC').replace(/[・.\s]/g,'').toLowerCase();
 const tokens=q.split(/\s+/);
 items=items.filter(t=>{
  const info=catalog.get(t);
- if(selected!==-1 && info?.group!==selected)return false;
- return tokens.every(word=>(info?.words||t).includes(word));
+ if(selected!==-1 && info?.[current==='Movies'?'movie':'group']!==selected)return false;
+ return tokens.every(word=>(info?.words||t).includes(word)||(info?.movie!=null && normalizeTitle(word) && normalizeTitle(info.words).includes(normalizeTitle(word))));
 });
 more.hidden=items.length<=limit;
 more.textContent=(jp?'もっと見る':'Show more')+' ('+Math.min(limit,items.length)+' / '+items.length+')';
