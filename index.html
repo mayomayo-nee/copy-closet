@@ -253,6 +253,28 @@ header h1{margin:0}
 section[id^=set]{margin:24px auto;scroll-margin-top:12px}
 section[id^=set] h2{letter-spacing:.1em;margin-bottom:12px;border-bottom:1px solid #cbbfa8;padding-bottom:9px}
 .brand{display:block;color:inherit}
+</style><style>
+#letters{margin:0 auto 14px}
+#letters[open]+#collection{display:none}
+#letters summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;border:1px solid #043826;border-radius:12px;padding:9px 14px;background:#fbe2e4;min-height:52px}
+#letters summary::-webkit-details-marker{display:none}
+#letters summary::after{content:'+';margin-left:auto;font-size:21px}
+#letters[open] summary::after{content:'−'}
+#letters summary span:first-child{font-size:23px;line-height:1.25;border-right:1px solid #04382655;padding-right:13px}
+#fontTitle{font-size:13px;letter-spacing:.08em}
+#letters label{display:block;font:14px/1.6 Arial,sans-serif;margin:16px 0 6px}
+#fontInput{display:block;width:100%;resize:vertical;min-height:74px;font:17px/1.5 Arial,sans-serif;color:inherit;background:#fffefa;padding:11px 14px;border:1px solid var(--green);border-radius:10px}
+#letterHelp,#letterTip{margin:8px 0;font-size:12px;line-height:1.6;color:#446356}
+#fontClear{float:right;border:0;text-decoration:underline;text-underline-offset:3px;color:inherit;background:none;padding:12px 3px;margin:5px 0 0 10px;cursor:pointer}
+#samples{display:grid;gap:10px;margin:16px auto;clear:both}
+@media(min-width:680px){#samples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#samples article{background:#fffefa;border:1px solid #d5c8ad;border-radius:10px;min-width:0;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+#samples h3{font:12px/1.5 Arial,sans-serif;color:#8d3955;letter-spacing:.07em;margin:0}
+#samples p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:21px;line-height:1.55;max-height:10em;overflow:auto;user-select:text}
+#samples button{grid-area:1/2/3/3;border:1px solid var(--green);border-radius:28px;background:var(--green);color:var(--cream);min-height:44px;padding:0 12px;font-size:12px;cursor:pointer}
+#samples button:active{background:#fbe2e4;color:var(--green)}
+#letters button:disabled{opacity:.5}
+#letters :focus-visible{outline:3px solid #ad4564;outline-offset:2px}
 </style></head>
 <body>
 <header>
@@ -265,6 +287,13 @@ section[id^=set] h2{letter-spacing:.1em;margin-bottom:12px;border-bottom:1px sol
 <span id="notice"></span> <a id="details" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer"></a>
 <div><button id="deny"></button><button id="accept"></button></div>
 </section>
+<details id="letters">
+<summary><span aria-hidden="true">𝑨𝒂</span><span id="fontTitle">Font Generator</span></summary>
+<button type="button" id="fontClear">Clear</button>
+<label id="fontLabel" for="fontInput">Type your text</label>
+<textarea id="fontInput" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="letterHelp" placeholder="ほんmoney"></textarea>
+<p id="letterHelp"></p><div id="samples"></div><p id="letterTip"></p>
+</details><div id="collection">
 <label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="search" type="search"></label>
 <nav id="tabs"></nav>
 <select id="styles" hidden></select>
@@ -280,7 +309,7 @@ section[id^=set] h2{letter-spacing:.1em;margin-bottom:12px;border-bottom:1px sol
 <p>カードをタップしてコピーし、プロフィールや投稿に貼り付けてね。「うさぎ」で ꒰ᐢ. .ᐢ꒱、「リボン」で ୨୧、「アンティーク」で 🗝️🪞🕰️ などが見つかります。投稿の区切りには「飾り線」も使えます。</p>
 <p>♡を押すと、このブラウザにお気に入りを保存できます。サイトデータを消すと、お気に入りとコピー履歴も消えます。</p></details>
 </div>
-</main>
+</div></main>
 
 <footer>
 Copy Closet<br>
@@ -317,7 +346,7 @@ function language(j){
 document.getElementById('themes').textContent=j?'✧ テーマ別の特集 ✧':'✧ Browse by theme ✧';
 document.getElementById('enlinks').hidden=j;
 document.getElementById('jalinks').hidden=!j;
-translatePrivacy(j);jp=j;save('cc-language',j?'ja':'en');
+translatePrivacy(j);jp=j;paintFonts();save('cc-language',j?'ja':'en');
 document.documentElement.lang=j?'ja':'en';
 for(const id of ['en','ja'])document.getElementById(id).setAttribute('aria-pressed',String((id==='ja')===j));
 const input=document.getElementById('search');
@@ -537,6 +566,47 @@ document.getElementById('preferences').onclick=()=>{
 };
 document.getElementById('deny').onclick=()=>chooseAnalytics(false);
 document.getElementById('accept').onclick=()=>chooseAnalytics(true);
+
+const fontStyles=[["Italic", "斜体", "𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧"], ["Bold italic", "太字斜体", "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛"], ["Sans italic", "ゴシック体・斜体", "𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻"], ["Sans bold italic", "ゴシック体・太字斜体", "𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕𝙖𝙗𝙘𝙙𝙚𝙛𝙜𝙝𝙞𝙟𝙠𝙡𝙢𝙣𝙤𝙥𝙦𝙧𝙨𝙩𝙪𝙫𝙬𝙭𝙮𝙯"], ["Script", "筆記体", "𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏"], ["Bold script", "太い筆記体", "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃"], ["Bold", "太字", "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳"], ["Sans", "ゴシック体", "𝖠𝖡𝖢𝖣𝖤𝖥𝖦𝖧𝖨𝖩𝖪𝖫𝖬𝖭𝖮𝖯𝖰𝖱𝖲𝖳𝖴𝖵𝖶𝖷𝖸𝖹𝖺𝖻𝖼𝖽𝖾𝖿𝗀𝗁𝗂𝗃𝗄𝗅𝗆𝗇𝗈𝗉𝗊𝗋𝗌𝗍𝗎𝗏𝗐𝗑𝗒𝗓"], ["Sans bold", "太いゴシック体", "𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇"], ["Double-struck", "袋文字", "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫"], ["Fraktur", "ブラックレター", "𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷"], ["Bold Fraktur", "太いブラックレター", "𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟"], ["Monospace", "等幅", "𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣"], ["Circled", "丸囲み", "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ"]];
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const fontEl=id=>document.getElementById(id);
+const entry=fontEl('fontInput');
+function stylize(original,glyphs){
+ const chars=Array.from(glyphs);
+ return original.replace(/[A-Za-zＡ-Ｚａ-ｚ]/g,x=>chars[alphabet.indexOf(x.normalize('NFKC'))]);
+}
+function paintFonts(){
+ const tr=(en,ja)=>jp?ja:en;
+ const sample=entry.value.length===0;
+ const raw=sample?tr('Copy Closet','ほんmoney'):entry.value;
+ const valid=/[A-Za-zＡ-Ｚａ-ｚ]/.test(raw);
+ fontEl('fontTitle').textContent=tr('Font Generator','英字フォント変換');
+ fontEl('fontLabel').textContent=tr('Type your text','変換したい文字を入力');
+ fontEl('fontClear').textContent=tr('Clear','クリア');
+ fontEl('fontClear').disabled=sample;
+ entry.placeholder=tr('Copy Closet','ほんmoney');
+ fontEl('letterHelp').textContent=sample?tr('Preview · Type above to style just the English letters.','下は見本です。入力すると英字だけが変わります。'):valid?tr('Only English letters change. Copy the entire result.','英字だけ変換しました。コピーすると全文が入ります。'):tr('Add English letters to see different styles.','英字を入れてね。日本語・数字・絵文字はそのまま残ります。');
+ fontEl('letterTip').textContent=tr('These are Unicode characters. Some apps or screen readers may display or read them differently.','特殊文字を使っています。アプリや端末によっては表示や読み上げが変わります。');
+ const list=fontEl('samples');
+ list.replaceChildren();
+ if(!valid)return;
+ for(const [en,ja,glyphs] of fontStyles){
+  const result=stylize(raw,glyphs);
+  const card=document.createElement('article'), label=document.createElement('h3'), preview=document.createElement('p'), button=document.createElement('button');
+  label.textContent=tr(en,ja);
+  preview.textContent=result;
+  button.textContent=tr('Copy','コピー');
+  button.setAttribute('aria-label',tr('Copy '+en,ja+'をコピー'));
+  button.onclick=async()=>{
+   try{await navigator.clipboard.writeText(result)}
+   catch(_){notify(tr('Select the text to copy it','文字を長押ししてコピーしてね'));return}
+   notify(tr('Copied! ♡','コピーしました ♡'));
+  };
+  card.append(label,preview,button);list.appendChild(card);
+ }
+}
+entry.addEventListener('input',paintFonts);
+fontEl('fontClear').onclick=()=>{entry.value='';paintFonts();entry.focus()};
 language(jp);
 const analyticsChoice=load(choiceKey);
 privacyPanel.hidden=['yes','no'].includes(analyticsChoice);
