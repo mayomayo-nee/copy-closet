@@ -233,6 +233,13 @@ header h1{margin:0}
 .guide{margin:30px auto 0;max-width:620px;border-top:1px solid #b5b7a6;padding-top:18px;font:14px/1.7 Arial,sans-serif}
 .guide summary{cursor:pointer;letter-spacing:.06em}
 .guide p{margin:10px 0}
+
+#privacy{max-width:640px;margin:0 auto 18px;background:#fffcf7;color:#043826;border:1px solid #d5cab3;border-radius:12px;padding:14px;font-size:13px;line-height:1.55;letter-spacing:normal;text-align:left}
+#privacy a{color:inherit;text-decoration:underline}
+#privacy div{display:flex;gap:10px;margin-top:10px}
+#privacy button{flex:1;border:1px solid #043826;background:white;color:#043826;border-radius:24px;min-height:42px;font-size:13px;cursor:pointer}
+#privacy button:hover,#privacy button:focus-visible{background:#043826;color:#fff9f0}
+#preferences{font-size:12px;color:inherit;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;cursor:pointer;background:none;border:0;min-height:42px}
 </style></head>
 <body>
 <header>
@@ -241,6 +248,10 @@ header h1{margin:0}
 <div class="boutique" lang="en">the tiny digital boutique</div>
 </header>
 <main>
+<section id="privacy" aria-labelledby="notice" hidden>
+<span id="notice"></span> <a id="details" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer"></a>
+<div><button id="deny"></button><button id="accept"></button></div>
+</section>
 <label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="search" type="search"></label>
 <nav id="tabs"></nav>
 <select id="styles" hidden></select>
@@ -260,6 +271,7 @@ header h1{margin:0}
 <footer>
 Copy Closet<br>
 <small>Made for the little things you love.</small>
+<button id="preferences" aria-controls="privacy"></button>
 </footer>
 
 <div id="toast" role="status"></div>
@@ -288,7 +300,7 @@ const labels=['すべて','顔文字','特殊文字','絵文字コンボ','飾�
 const nameOf=n=>jp?labels[tabs.indexOf(n)]:n==='Favorites'?'♡ Favorites':n;
 let jp=load('cc-language')==='ja';
 function language(j){
-jp=j;save('cc-language',j?'ja':'en');
+translatePrivacy(j);jp=j;save('cc-language',j?'ja':'en');
 document.documentElement.lang=j?'ja':'en';
 for(const id of ['en','ja'])document.getElementById(id).setAttribute('aria-pressed',String((id==='ja')===j));
 const input=document.getElementById('search');
@@ -444,6 +456,11 @@ timer=setTimeout(()=>toast.style.opacity="0",1600);
 async function copyText(t){
 try{
 await navigator.clipboard.writeText(t);
+try {
+ if(analyticsActive && catalog.has(t)) gtag('event','copy_material',{
+  send_to:measurementId, material_text:t, material_category:catalog.get(t).category, site_language:jp?'ja':'en'
+ });
+} catch(_) {}
 recent=[t,...recent.filter(x=>x!==t)].slice(0,50);
 save("cc-recent",recent);
 notify(jp?"コピーしました ♡":"Copied! ♡");
@@ -456,7 +473,57 @@ notify(jp?"コピーできませんでした":"Copy unavailable. Please try agai
 document.getElementById("search")
 .addEventListener("input",render);
 
+const measurementId='G-F9DLH1Q5W6', choiceKey='cc-analytics-v1';
+const privacyPanel=document.getElementById('privacy');
+let analyticsActive=false;
+function translatePrivacy(j){
+ const labels={
+ notice:j?'Cookieを使って、Google アナリティクスで訪問状況とコピーされた素材を集計してもいいですか？ サイト内の検索語は送りません。':'May we use Google Analytics cookies to measure visits and see which items are copied? We don’t send your site searches.',
+ details:j?'Googleのデータ利用について':'How Google uses data',
+ preferences:j?'アクセス解析の設定':'Analytics settings',
+ accept:j?'許可する':'Allow',deny:j?'許可しない':'Decline'
+ };
+ for(const [id,label] of Object.entries(labels))document.getElementById(id).textContent=label;
+}
+function gtag(){window.dataLayer.push(arguments)}
+function startAnalytics(){
+ if(analyticsActive || location.protocol!=='https:')return;
+ window.dataLayer=window.dataLayer||[];
+ window['ga-disable-'+measurementId]=false;
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ let source='';
+ try{source=new URL(document.referrer).origin}catch(_){}
+ gtag('config',measurementId,{cookie_domain:'none',allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:source});
+ const tag=document.createElement('script');
+ tag.async=true;
+ tag.src='https://www.googletagmanager.com/gtag/js?id='+measurementId;
+ document.head.appendChild(tag);
+ analyticsActive=true;
+}
+function chooseAnalytics(allow){
+ save(choiceKey,allow?'yes':'no');
+ privacyPanel.hidden=true;
+ if(allow){startAnalytics();return}
+ if(analyticsActive){
+  analyticsActive=false;
+  window['ga-disable-'+measurementId]=true;
+  gtag('consent','update',{analytics_storage:'denied'});
+  for(const name of ['_ga','_ga_'+measurementId.slice(2)])document.cookie=name+'=; Path=/; Max-Age=0; Secure';
+  location.reload();
+ }
+}
+document.getElementById('preferences').onclick=()=>{
+ privacyPanel.hidden=false;
+ privacyPanel.scrollIntoView({block:'center'});
+ document.getElementById('deny').focus({preventScroll:true});
+};
+document.getElementById('deny').onclick=()=>chooseAnalytics(false);
+document.getElementById('accept').onclick=()=>chooseAnalytics(true);
 language(jp);
+const analyticsChoice=load(choiceKey);
+privacyPanel.hidden=['yes','no'].includes(analyticsChoice);
+if(analyticsChoice==='yes')startAnalytics();
 </script>
 </body>
 </html>
