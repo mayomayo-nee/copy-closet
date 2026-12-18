@@ -309,6 +309,11 @@ section[id^=set] h2{letter-spacing:.1em;margin-bottom:12px;border-bottom:1px sol
 #dText{width:100%;height:180px;white-space:pre;overflow:auto;font:16px/1.05 monospace;border:1px solid #d5c8ad;border-radius:8px;color:inherit;background:white}
 #dots :focus-visible{outline:3px solid #ad4564;outline-offset:2px}
 #studio #picMsg{color:#913750}
+
+#saveDot{width:100%;margin-top:4px}
+#studio #widths button[aria-pressed=true]{background:#fbe2e4;color:var(--green)}
+#dControls label{grid-template-columns:4.4em minmax(0,1fr) 3.2em}
+@media(max-width:370px){#studio .options button{font-size:11px;padding:2px}}
 </style></head>
 <body>
 <header>
@@ -332,7 +337,8 @@ section[id^=set] h2{letter-spacing:.1em;margin-bottom:12px;border-bottom:1px sol
 </div>
 <p id="picMsg" role="status" hidden></p>
 <div class="row options" role="group" id="modes">
-<button data-mode="line" aria-pressed="true" data-t="Outline|輪郭"></button>
+<button data-mode="chat" aria-pressed="true" data-t="Chat|くっきり"></button>
+<button data-mode="line" aria-pressed="false" data-t="Outline|輪郭"></button>
 <button data-mode="fill" aria-pressed="false" data-t="Solid|塗りつぶし"></button>
 <button data-mode="photo" aria-pressed="false" data-t="Photo|写真"></button>
 </div>
@@ -340,15 +346,19 @@ section[id^=set] h2{letter-spacing:.1em;margin-bottom:12px;border-bottom:1px sol
 <canvas id="dotView" role="img"></canvas>
 <div class="row" id="caption"><span id="picKind"></span><span id="picCount"></span></div>
 </div>
+<div class="row options" id="widths"><button data-size="12" data-t="Mini · 12|ミニ 12"></button><button data-size="16" data-t="LINE · 16|LINE向け 16"></button><button data-size="50" data-t="Detail · 50|精細 50"></button></div>
 <div id="dControls">
-<label><span data-t="Width|横幅"></span><input id="dWidth" type="range" min="10" max="50" value="22"><output for="dWidth"></output></label>
+<label><span data-t="Width|横幅"></span><input id="dWidth" type="range" min="8" max="50" value="16"><output for="dWidth"></output></label>
 <label><span data-t="Density|濃さ"></span><input id="dInk" type="range" min="0" max="100" value="50"><output for="dInk"></output></label>
+<label id="zoomRow"><span data-t="Zoom|中央拡大"></span><input id="dZoom" type="range" min="100" max="250" value="100" step="5"><output for="dZoom"></output></label>
 </div>
 <div class="row">
 <label id="reverseLabel"><input id="dInvert" type="checkbox"><span data-t="Invert|白黒反転"></span></label>
 <button id="dReset" data-t="Reset|調整を戻す"></button>
 </div>
 <button class="solid" id="dotCopy" data-t="Copy dot art|ドット絵をコピー"></button>
+<button id="saveDot" data-t="Share or save PNG|画像で共有・保存"></button>
+<p data-t="Try Chat at 16 characters. If it wraps, try 12 or share a PNG to keep the layout.|LINEなら「くっきり」で横幅16から。折り返すときは12にするか、画像で送ると形を保てます。"></p>
 <details id="rawArt"><summary data-t="View copyable text|コピーする文字を確認"></summary>
 <textarea id="dText" readonly wrap="off" dir="ltr" spellcheck="false"></textarea></details>
 <p data-t="Try a close-up with a simple background. If lines wrap in your app, reduce the width. Spacing varies by font.|背景がシンプルなアップの写真がおすすめ。貼り付け先で折り返すときは横幅を小さくしてね。フォントによって点の間隔が変わります。"></p>
@@ -690,7 +700,23 @@ document.getElementById('homeLogo').onclick=function(event){
 function dotEncode(gray,w,h,style,ink,reverse){
  const work=Float32Array.from(gray,v=>reverse?255-v:v);
  const bits=new Uint8Array(w*h),rows=[];
- if(style==='line'){
+ if(style==='chat'){
+  // Local shadows preserve small features even when the background is dark.
+  const sorted=work.slice().sort(),lo=sorted[Math.floor(.035*w*h)],hi=sorted[Math.floor(.965*w*h)];
+  const range=Math.max(45,hi-lo),mid=(lo+hi)/2;
+  const radius=Math.max(2,Math.round(Math.min(w,h)*.085));
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   let sum=0,weight=0;
+   for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+    const a=x+dx,b=y+dy;
+    if(a<0||b<0||a>=w||b>=h)continue;
+    const k=(radius+1-Math.abs(dx))*(radius+1-Math.abs(dy));
+    sum+=k*work[b*w+a];weight+=k;
+   }
+   const i=y*w+x,v=work[i];
+   bits[i]=+(v < .75*sum/weight+.25*mid+range*((ink-50)*.012-.065));
+  }
+ }else if(style==='line'){
   const g=new Float32Array(w*h),dir=new Int32Array(w*h);
   for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
    const i=y*w+x,a=work[i-w-1],b=work[i-w],c=work[i-w+1],d=work[i-1],e=work[i+1],f=work[i+w-1],j=work[i+w],k=work[i+w+1];
@@ -731,7 +757,8 @@ function dotEncode(gray,w,h,style,ink,reverse){
 const dotTool=(()=>{
  const el=id=>document.getElementById(id),panel=el('dots'),letters=el('letters'),pick=el('picFile'),art=el('dotView'),raw=el('dText'),size=el('dWidth'),ink=el('dInk'),invert=el('dInvert');
  const t=(en,ja)=>jp?ja:en;
- let mode='line',pic=null,sample=null,token=0,busy=false,error=false;
+ const zoom=el('dZoom'),save=el('saveDot');
+ let mode='chat',pic=null,sample=null,token=0,busy=false,error=false;
  function example(){
   if(sample)return sample;
   sample=document.createElement('canvas');sample.width=400;sample.height=320;
@@ -748,7 +775,8 @@ const dotTool=(()=>{
   const buf=document.createElement('canvas');buf.width=w;buf.height=h;
   const ctx=buf.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.imageSmoothingQuality='high';
   const scale=Math.min(w/source.width,h/source.height),sw=scale*source.width,sh=scale*source.height;
-  ctx.drawImage(source,(w-sw)/2,(h-sh)/2,sw,sh);
+  const z=+zoom.value/100, snap=mode==='chat'&&w-sw<2&&h-sh<2;
+  ctx.drawImage(source,source.width*(1-1/z)/2,source.height*(1-1/z)/2,source.width/z,source.height/z,snap?0:(w-sw)/2,snap?0:(h-sh)/2,snap?w:sw,snap?h:sh);
   const data=ctx.getImageData(0,0,w,h).data;
   const gray=Array.from({length:w*h},(_,i)=>.2126*data[4*i]+.7152*data[4*i+1]+.0722*data[4*i+2]);
   const {bits,text}=dotEncode(gray,w,h,mode,+ink.value,invert.checked);
@@ -758,7 +786,9 @@ const dotTool=(()=>{
   bits.forEach((v,i)=>{if(v){dst.beginPath();dst.arc(5+i%w*10,5+Math.floor(i/w)*10,3.65,0,Math.PI*2);dst.fill()}});
   el('picKind').textContent=pic?t('Your image','選んだ画像'):t('Sample · Cat','見本・ねこ');
   el('picCount').textContent=text.length+t(' characters','文字')+' · '+(text?text.split('\n').length:0)+t(' lines','行');
-  el('dotCopy').disabled=!text||busy;
+  zoom.nextElementSibling.textContent=zoom.value+'%';
+  for(const b of el('widths').children)b.setAttribute('aria-pressed',String(size.value===b.dataset.size));
+  save.disabled=el('dotCopy').disabled=!text||busy;
   el('clearPic').hidden=!pic&&!busy&&!error;
   el('reverseLabel').hidden=mode==='line';
   for(const r of [size,ink])r.nextElementSibling.textContent=r.value;
@@ -773,7 +803,7 @@ const dotTool=(()=>{
   renderDot();
  }
  function reset(){
-  size.value='22';ink.value='50';invert.checked=false;mode='line';renderDot();
+  size.value='16';zoom.value='100';ink.value='50';invert.checked=false;mode='chat';renderDot();
  }
  el('choosePic').onclick=()=>pick.click();
  pick.onchange=async()=>{
@@ -789,14 +819,35 @@ const dotTool=(()=>{
    const canvas=document.createElement('canvas');
    canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-   pic=canvas;
+   pic=canvas;zoom.value='100';
   }catch(_){if(id===token){error=true;pic=null}}
   finally{if(url)URL.revokeObjectURL(url);if(id===token){busy=false;renderDot()}}
  };
  el('clearPic').onclick=()=>{token++;pic=null;error=busy=false;reset()};
  el('dReset').onclick=reset;
  for(const b of el('modes').children)b.onclick=()=>{mode=b.dataset.mode;renderDot()};
- for(const r of [size,ink,invert])r.oninput=renderDot;
+ for(const b of el('widths').children)b.onclick=()=>{size.value=b.dataset.size;renderDot()};
+ save.onclick=async()=>{
+  if(!raw.value||busy)return;
+  const canvas=document.createElement('canvas');
+  const k=Math.max(1,Math.ceil(850/Math.max(art.width,art.height)));
+  canvas.width=art.width*k+80;canvas.height=art.height*k+80;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fffefa';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#043826';
+  const dots=art.getContext('2d').getImageData(0,0,art.width,art.height).data;
+  for(let y=5;y<art.height;y+=10)for(let x=5;x<art.width;x+=10){
+   if(dots[(y*art.width+x)*4+3]){ctx.beginPath();ctx.arc(40+x*k,40+y*k,3.65*k,0,2*Math.PI);ctx.fill()}
+  }
+  const name='Copy-Closet.png';
+  try{
+   const bytes=Uint8Array.from(atob(canvas.toDataURL().split(',')[1]),c=>c.charCodeAt(0));
+   const files=[new File([bytes],name,{type:'image/png'})];
+   if(navigator.canShare?.({files})){await navigator.share({files});return}
+  }catch(e){if(e.name==='AbortError')return}
+  const link=document.createElement('a');link.download=name;link.href=canvas.toDataURL();document.body.append(link);link.click();link.remove();
+ };
+ for(const r of [size,ink,invert,zoom])r.oninput=renderDot;
  panel.ontoggle=()=>{if(panel.open){letters.open=false;renderDot()}};
  letters.ontoggle=()=>{if(letters.open)panel.open=false};
  el('dotCopy').onclick=async()=>{
