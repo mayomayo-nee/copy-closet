@@ -234,12 +234,26 @@ header h1{margin:0}
 .guide summary{cursor:pointer;letter-spacing:.06em}
 .guide p{margin:10px 0}
 
-#privacy{max-width:640px;margin:0 auto 18px;background:#fffcf7;color:#043826;border:1px solid #d5cab3;border-radius:12px;padding:14px;font-size:13px;line-height:1.55;letter-spacing:normal;text-align:left}
-#privacy a{color:inherit;text-decoration:underline}
-#privacy div{display:flex;gap:10px;margin-top:10px}
-#privacy button{flex:1;border:1px solid #043826;background:white;color:#043826;border-radius:24px;min-height:42px;font-size:13px;cursor:pointer}
-#privacy button:hover,#privacy button:focus-visible{background:#043826;color:#fff9f0}
-#preferences{font-size:12px;color:inherit;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;cursor:pointer;background:none;border:0;min-height:42px}
+html{scroll-padding-bottom:var(--cc-space,0px)}
+body{padding-bottom:var(--cc-space,0px)}
+#privacy[hidden],#cfInfo[hidden]{display:none}
+#privacy{box-sizing:border-box;position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);padding:9px 14px calc(9px + env(safe-area-inset-bottom));border:1px solid #d5cab3;border-bottom:0;border-radius:14px 14px 0 0;background:#fffaf3;color:#043826;box-shadow:0 -4px 18px #04382612;text-align:left;letter-spacing:normal;font:13px/1.5 Arial,sans-serif;max-height:46vh;overflow:auto}
+#privacy div{display:flex;gap:10px;margin-top:6px}
+#privacy div button,#policy button{flex:1;min-height:44px;background:#fffefa;color:#043826;border:1px solid #043826;border-radius:25px;cursor:pointer;font:14px Arial,sans-serif}
+#privacy div button:is(:active,:focus-visible),#policy button:active{background:#043826;color:white}
+#privacy #learn,#preferences,#privacyLink{background:transparent;color:inherit;border:0;cursor:pointer;font:13px/1.5 Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+#preferences,#privacyLink{min-height:44px;padding:0 9px}
+#policy{margin:auto;width:min(90vw,430px);max-height:80vh;overflow:auto;background:#fffaf3;color:#043826;border:1px solid #d5cab3;border-radius:14px;padding:20px;text-align:left;font:14px/1.65 Arial,sans-serif;letter-spacing:normal}
+#policy::backdrop{background:#02281c77}
+#policy h2{font:18px Arial,sans-serif;letter-spacing:.04em;text-transform:none}
+#policy a{color:#923550;text-decoration:underline}
+#policy p{margin:14px 0}
+#policy button{width:100%}
+#toast{bottom:calc(var(--cc-space,0px) + 12px)}
+@media(max-height:460px){#privacy{max-height:42vh;padding-top:5px;font-size:12px}}
+#privacy #later{background:none;border:0;color:inherit;float:right;margin:-5px -8px 0 4px;width:42px;height:42px;cursor:pointer;font:23px Arial,sans-serif}
+#privacy div{clear:both}
+
 </style><style>
 .picks{margin:12px auto 20px;border-block:1px solid #cbbfa8;padding:10px 0;text-align:center}
 .picks summary{cursor:pointer;font-size:13px;letter-spacing:.09em;padding:6px}
@@ -314,7 +328,35 @@ section[id^=set] h2{letter-spacing:.1em;margin-bottom:12px;border-bottom:1px sol
 #studio #widths button[aria-pressed=true]{background:#fbe2e4;color:var(--green)}
 #dControls label{grid-template-columns:4.4em minmax(0,1fr) 3.2em}
 @media(max-width:370px){#studio .options button{font-size:11px;padding:2px}}
-</style></head>
+</style><style>#lace{margin-bottom:14px}
+#lace[open]~#collection{display:none}
+#lace summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;border:1px solid var(--green);border-radius:12px;padding:9px 14px;background:#fbe2e4;min-height:52px;font:13px Arial,sans-serif;letter-spacing:.08em}
+#lace summary::-webkit-details-marker{display:none}
+#lace summary:after{content:'+';margin-left:auto;font-size:21px}
+#lace[open] summary:after{content:'−'}
+#lace summary span:first-child{font:20px/1.25 sans-serif;border-right:1px solid #04382655;padding-right:13px}
+.album{font:14px/1.5 Arial,sans-serif;margin:15px auto 24px;text-align:center}
+.edition{margin:20px auto 15px;color:#94354f;font-size:12px}
+#lace button{cursor:pointer;background:none;color:inherit;font:13px Arial,sans-serif;min-height:42px;border:0}
+#laceSizes,#laceFilters{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+#laceSizes button{border-radius:24px;border:1px solid #043826;padding:6px 12px;min-width:43%}
+#laceSizes button[aria-pressed=true]{background:#043826;color:white}
+#laceFilters{margin:9px 0;gap:0}
+#laceFilters button{padding:5px 8px;border-bottom:2px solid transparent}
+#laceFilters button[aria-pressed=true]{border-color:#b54166;color:#93314e}
+#laceTip{font-size:12px;color:#496254;margin:5px auto 15px}
+#laceGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(136px,23%)),1fr));gap:10px}
+#laceGrid article{border:1px solid #d5c8ad;border-radius:10px;background:#fffefa;overflow:hidden;min-width:0}
+#laceGrid button{width:100%;display:block;padding:0 6px}
+#laceGrid canvas{width:100%;display:block;max-width:218px;margin:auto}
+#laceGrid .label{display:block;color:#94354f;font-size:13px;letter-spacing:.05em;margin:0 auto 9px}
+#laceGrid .action{display:block;border-top:1px solid #e9dccc;line-height:42px}
+#laceGrid button:active{background:#fbe2e4}
+#laceGrid textarea{width:100%;height:140px;white-space:pre;font-size:16px}
+#lace button:focus-visible{outline:2px solid #94354f;outline-offset:-3px}
+@media(max-width:620px){#laceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:385px){#laceFilters button{padding:3px 5px;font-size:12px}}
+.card.fan.symbol .copy{font-size:16px}.card.fan:not(.face) .copy{font-size:16px;line-height:1.8}</style></head>
 <body>
 <header>
 <div class="lang"><button id="en" lang="en">EN</button> / <button id="ja" lang="ja">JP</button></div>
@@ -322,10 +364,15 @@ section[id^=set] h2{letter-spacing:.1em;margin-bottom:12px;border-bottom:1px sol
 <div class="boutique" lang="en">the tiny digital boutique</div>
 </header>
 <main>
-<section id="privacy" aria-labelledby="notice" hidden>
-<span id="notice"></span> <a id="details" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer"></a>
-<div><button id="deny"></button><button id="accept"></button></div>
-</section>
+<details id="lace">
+<summary><span aria-hidden="true">୨୧</span><span id="laceTitle"></span></summary>
+<div class="album">
+<div class="edition">✧　 B A L L E T C O R E 　✧</div>
+<div id="laceSizes"></div>
+<div id="laceFilters"></div>
+<p id="laceTip"></p>
+<div id="laceGrid"></div>
+</div></details>
 <details id="dots">
 <summary><span aria-hidden="true">⡜⢣</span><span data-t="Dot Art Maker|写真からドット絵"></span></summary>
 <div id="studio">
@@ -392,7 +439,23 @@ section[id^=set] h2{letter-spacing:.1em;margin-bottom:12px;border-bottom:1px sol
 Copy Closet<br>
 <small>Made for the little things you love.</small>
 <button id="preferences" aria-controls="privacy"></button>
+<button id="privacyLink" aria-haspopup="dialog"></button>
 </footer>
+<section id="privacy" aria-labelledby="notice" hidden>
+<button id="later" aria-label="Later">×</button><span id="notice"></span> <button id="learn" aria-haspopup="dialog"></button>
+<div><button id="deny"></button><button id="accept"></button></div>
+</section>
+<dialog id="policy" aria-labelledby="policyTitle">
+<h2 id="policyTitle"></h2>
+<p id="localInfo"></p>
+<p id="gaInfo"></p>
+<a id="details" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer"></a>
+<section id="cfInfo"><p id="cfText"></p>
+<a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/" rel="noopener noreferrer" target="_blank">Cloudflare Web Analytics ↗</a></section>
+<p id="choiceInfo"></p>
+<button id="closePolicy"></button>
+</dialog>
+
 
 <div id="toast" role="status"></div>
 
@@ -414,9 +477,9 @@ let favorites=load("cc-favorites");
 let recent=load("cc-recent");
 let current="All";
 
-const tabs=["All",...Object.keys(data),"Favorites","Recent","Movies"];
+const tabs=["All",...Object.keys(data),"Favorites","Recent","Movies","Fandom"];
 
-const labels=['すべて','顔文字','特殊文字','絵文字コンボ','飾り線','文字飾り','♡ お気に入り','履歴','映画モチーフ'];
+const labels=['すべて','顔文字','特殊文字','絵文字コンボ','飾り線','文字飾り','♡ お気に入り','履歴','映画モチーフ','推し活'];
 const nameOf=n=>jp?labels[tabs.indexOf(n)]:n==='Favorites'?'♡ Favorites':n;
 let jp=load('cc-language')==='ja';
 function language(j){
@@ -424,7 +487,7 @@ document.getElementById('homeLogo').setAttribute('aria-label',j?'Copy Closet ホ
 document.getElementById('themes').textContent=j?'✧ テーマ別の特集 ✧':'✧ Browse by theme ✧';
 document.getElementById('enlinks').hidden=j;
 document.getElementById('jalinks').hidden=!j;
-translatePrivacy(j);jp=j;paintFonts();dotTool.translate();save('cc-language',j?'ja':'en');
+translatePrivacy(j);jp=j;paintFonts();dotTool.translate();gallery();save('cc-language',j?'ja':'en');
 document.documentElement.lang=j?'ja':'en';
 for(const id of ['en','ja'])document.getElementById(id).setAttribute('aria-pressed',String((id==='ja')===j));
 const input=document.getElementById('search');
@@ -464,6 +527,17 @@ for(const [movie,[titles,sets]] of films.entries()){
   data[category].push(...values);
  }
 }
+const fanPacks=[["Teary", "ぴえん", "泣き顔 うるうる 涙 悲しい cry sad pien", "Kaomoji", ["( ߹꒳߹ )", "( т ̫ т )", "( இ﹏இ )", "( ｡ŏ﹏ŏ )", "( ˘•̥⌓•̥˘ )", "( இωஇ )", "( ⸝⸝•̥𖥦•̥⸝⸝ )", "( ᵕ̩̩ ᵕ )", "( ´•̥ ﻌ •̥ )", "(  ; ω ; )", "( っ﹏⊂ )", "( ｡•́︿•̀｡ )", "( ᵒ̴̶̷̥́ ᵕ ᵒ̴̶̷̣̥̀ )", "( ˃̣̣̥⌓˂̣̣̥ )", "૮꒰ ߹꒳߹ ꒱ა", "૮꒰ т ̫ т ꒱ა", "૮꒰ இ﹏இ ꒱ა", "૮꒰ ｡ŏ﹏ŏ ꒱ა", "૮꒰ ˘•̥⌓•̥˘ ꒱ა", "૮꒰ இωஇ ꒱ა", "૮꒰ ⸝⸝•̥𖥦•̥⸝⸝ ꒱ა", "૮꒰ ᵕ̩̩ ᵕ ꒱ა", "૮꒰ ´•̥ ﻌ •̥ ꒱ა", "૮꒰  ; ω ; ꒱ა", "૮꒰ っ﹏⊂ ꒱ა", "૮꒰ ｡•́︿•̀｡ ꒱ა", "૮꒰ ᵒ̴̶̷̥́ ᵕ ᵒ̴̶̷̣̥̀ ꒱ა", "૮꒰ ˃̣̣̥⌓˂̣̣̥ ꒱ა", "꒰ঌ( ߹꒳߹ )໒꒱", "꒰ঌ( т ̫ т )໒꒱", "꒰ঌ( இ﹏இ )໒꒱", "꒰ঌ( ｡ŏ﹏ŏ )໒꒱", "꒰ঌ( ˘•̥⌓•̥˘ )໒꒱", "꒰ঌ( இωஇ )໒꒱", "꒰ঌ( ⸝⸝•̥𖥦•̥⸝⸝ )໒꒱", "꒰ঌ( ᵕ̩̩ ᵕ )໒꒱", "꒰ঌ( ´•̥ ﻌ •̥ )໒꒱", "꒰ঌ(  ; ω ; )໒꒱", "꒰ঌ( っ﹏⊂ )໒꒱", "꒰ঌ( ｡•́︿•̀｡ )໒꒱", "꒰ঌ( ᵒ̴̶̷̥́ ᵕ ᵒ̴̶̷̣̥̀ )໒꒱", "꒰ঌ( ˃̣̣̥⌓˂̣̣̥ )໒꒱", "ᐡ ߹꒳߹ ᐡ", "ᐡ т ̫ т ᐡ", "ᐡ இ﹏இ ᐡ", "ᐡ ｡ŏ﹏ŏ ᐡ", "ᐡ ˘•̥⌓•̥˘ ᐡ", "ᐡ இωஇ ᐡ", "ᐡ ⸝⸝•̥𖥦•̥⸝⸝ ᐡ", "ᐡ ᵕ̩̩ ᵕ ᐡ"]], ["Smitten", "尊い・照れ", "照れ顔 大好き 沼 きゅん blush love", "Kaomoji", ["( ⸝⸝> ̫ <⸝⸝ )♡", "( ˶˃ ᵕ ˂˶ )♡", "( ⸝⸝ᵕᴗᵕ⸝⸝ )♡", "( ˶°ㅁ°˶ )♡", "( ๑♡⌓♡๑ )♡", "( ⸝⸝⸝´꒳`⸝⸝⸝ )♡", "( ,,>﹏<,, )♡", "( 〃ω〃 )♡", "( ˶ᵔ ﻌ ᵔ˶ )♡", "( ⸝⸝⸝•́ ᗜ •̀⸝⸝⸝ )♡", "( ♡˙︶˙♡ )♡", "( ⁄ ⁄•⁄ω⁄•⁄ ⁄ )♡", "( ˶꒪ᗜ꒪˶ )♡", "( ๑>ᴗ<๑ )♡", "꒰ ⸝⸝> ̫ <⸝⸝ ꒱ྀི", "꒰ ˶˃ ᵕ ˂˶ ꒱ྀི", "꒰ ⸝⸝ᵕᴗᵕ⸝⸝ ꒱ྀི", "꒰ ˶°ㅁ°˶ ꒱ྀི", "꒰ ๑♡⌓♡๑ ꒱ྀི", "꒰ ⸝⸝⸝´꒳`⸝⸝⸝ ꒱ྀི", "꒰ ,,>﹏<,, ꒱ྀི", "꒰ 〃ω〃 ꒱ྀི", "꒰ ˶ᵔ ﻌ ᵔ˶ ꒱ྀི", "꒰ ⸝⸝⸝•́ ᗜ •̀⸝⸝⸝ ꒱ྀི", "꒰ ♡˙︶˙♡ ꒱ྀི", "꒰ ⁄ ⁄•⁄ω⁄•⁄ ⁄ ꒱ྀི", "꒰ ˶꒪ᗜ꒪˶ ꒱ྀི", "꒰ ๑>ᴗ<๑ ꒱ྀི", "♡⃛ ૮ ⸝⸝> ̫ <⸝⸝ ა", "♡⃛ ૮ ˶˃ ᵕ ˂˶ ა", "♡⃛ ૮ ⸝⸝ᵕᴗᵕ⸝⸝ ა", "♡⃛ ૮ ˶°ㅁ°˶ ა", "♡⃛ ૮ ๑♡⌓♡๑ ა", "♡⃛ ૮ ⸝⸝⸝´꒳`⸝⸝⸝ ა", "♡⃛ ૮ ,,>﹏<,, ა", "♡⃛ ૮ 〃ω〃 ა", "♡⃛ ૮ ˶ᵔ ﻌ ᵔ˶ ა", "♡⃛ ૮ ⸝⸝⸝•́ ᗜ •̀⸝⸝⸝ ა", "♡⃛ ૮ ♡˙︶˙♡ ა", "♡⃛ ૮ ⁄ ⁄•⁄ω⁄•⁄ ⁄ ა", "♡⃛ ૮ ˶꒪ᗜ꒪˶ ა", "♡⃛ ૮ ๑>ᴗ<๑ ა", "୨୧ ( ⸝⸝> ̫ <⸝⸝ )", "୨୧ ( ˶˃ ᵕ ˂˶ )", "୨୧ ( ⸝⸝ᵕᴗᵕ⸝⸝ )", "୨୧ ( ˶°ㅁ°˶ )", "୨୧ ( ๑♡⌓♡๑ )", "୨୧ ( ⸝⸝⸝´꒳`⸝⸝⸝ )", "୨୧ ( ,,>﹏<,, )", "୨୧ ( 〃ω〃 )"]], ["Dolly", "量産型・地雷系", "病みかわ 量産型 地雷系 jirai doll ribbon", "Kaomoji", ["꒰ ᐢ. ̫ .ᐢ ꒱ྀི♡", "꒰ ՞⸝⸝⊃ ·̫ <՞ ꒱ྀི♡", "꒰ ᐢᴗ͈ ᴗ͈ᐢ ꒱ྀི♡", "꒰ っ˕ -｡ ꒱ྀི♡", "꒰ ᐢ⸝⸝•༝•⸝⸝ᐢ ꒱ྀི♡", "꒰ ⑅•ᴗ•⑅ ꒱ྀི♡", "꒰ ՞ . .՞ ꒱ྀི♡", "꒰ ᐡ- ﻌ -ᐡ ꒱ྀི♡", "꒰ っ ̫ -˘ ꒱ྀི♡", "꒰  • ﻌ •  ꒱ྀི♡", "꒰ ᐢ꜆. ̫.꜀ᐢ ꒱ྀི♡", "꒰ ｡•̀ ᴖ •́｡ ꒱ྀི♡", "꒰ ՞っ ̫ _՞ ꒱ྀི♡", "୨୧꒰ ᐢ. ̫ .ᐢ ꒱୨୧", "୨୧꒰ ՞⸝⸝⊃ ·̫ <՞ ꒱୨୧", "୨୧꒰ ᐢᴗ͈ ᴗ͈ᐢ ꒱୨୧", "୨୧꒰ っ˕ -｡ ꒱୨୧", "୨୧꒰ ᐢ⸝⸝•༝•⸝⸝ᐢ ꒱୨୧", "୨୧꒰ ⑅•ᴗ•⑅ ꒱୨୧", "୨୧꒰ ՞ . .՞ ꒱୨୧", "୨୧꒰ ᐡ- ﻌ -ᐡ ꒱୨୧", "୨୧꒰ っ ̫ -˘ ꒱୨୧", "୨୧꒰  • ﻌ •  ꒱୨୧", "୨୧꒰ ᐢ꜆. ̫.꜀ᐢ ꒱୨୧", "୨୧꒰ ｡•̀ ᴖ •́｡ ꒱୨୧", "୨୧꒰ ՞っ ̫ _՞ ꒱୨୧", "† ( ᐢ. ̫ .ᐢ ) †", "† ( ՞⸝⸝⊃ ·̫ <՞ ) †", "† ( ᐢᴗ͈ ᴗ͈ᐢ ) †", "† ( っ˕ -｡ ) †", "† ( ᐢ⸝⸝•༝•⸝⸝ᐢ ) †", "† ( ⑅•ᴗ•⑅ ) †", "† ( ՞ . .՞ ) †", "† ( ᐡ- ﻌ -ᐡ ) †", "† ( っ ̫ -˘ ) †", "† (  • ﻌ •  ) †", "† ( ᐢ꜆. ̫.꜀ᐢ ) †", "† ( ｡•̀ ᴖ •́｡ ) †", "† ( ՞っ ̫ _՞ ) †", "𓊆 ᐢ. ̫ .ᐢ 𓊇♡", "𓊆 ՞⸝⸝⊃ ·̫ <՞ 𓊇♡", "𓊆 ᐢᴗ͈ ᴗ͈ᐢ 𓊇♡", "𓊆 っ˕ -｡ 𓊇♡", "𓊆 ᐢ⸝⸝•༝•⸝⸝ᐢ 𓊇♡", "𓊆 ⑅•ᴗ•⑅ 𓊇♡", "𓊆 ՞ . .՞ 𓊇♡", "𓊆 ᐡ- ﻌ -ᐡ 𓊇♡", "𓊆 っ ̫ -˘ 𓊇♡", "𓊆  • ﻌ •  𓊇♡", "𓊆 ᐢ꜆. ̫.꜀ᐢ 𓊇♡"]], ["Angel bows", "天使・羽・リボン", "天使 羽 リボン angel bow wings balletcore", "Symbols", ["꒰ა ୨୧ ໒꒱", "꒰ა ✧ ໒꒱", "꒰ა ꕤ ໒꒱", "꒰ა ꒰ঌ♡໒꒱ ໒꒱", "꒰ა ♱ ໒꒱", "꒰ა ✩ ໒꒱", "꒰ა ᧔♡᧓ ໒꒱", "꒰ა 𓂃♡ ໒꒱", "꒰ა 𝜗𝜚 ໒꒱", "꒰ა ☾ ໒꒱", "꒰ა ❀ ໒꒱", "꒰ა ꔫ ໒꒱", "꒰ა ♬ ໒꒱", "꒰ა ♧ ໒꒱", "₊˚⊹ ♡ ⊹˚₊", "₊˚⊹ ୨୧ ⊹˚₊", "₊˚⊹ ✧ ⊹˚₊", "₊˚⊹ ꕤ ⊹˚₊", "₊˚⊹ ꒰ঌ♡໒꒱ ⊹˚₊", "₊˚⊹ ♱ ⊹˚₊", "₊˚⊹ ✩ ⊹˚₊", "₊˚⊹ ᧔♡᧓ ⊹˚₊", "₊˚⊹ 𓂃♡ ⊹˚₊", "₊˚⊹ 𝜗𝜚 ⊹˚₊", "₊˚⊹ ☾ ⊹˚₊", "₊˚⊹ ❀ ⊹˚₊", "₊˚⊹ ꔫ ⊹˚₊", "₊˚⊹ ♬ ⊹˚₊", "₊˚⊹ ♧ ⊹˚₊", "ʚ ♡ ɞ", "ʚ ୨୧ ɞ", "ʚ ✧ ɞ", "ʚ ꕤ ɞ", "ʚ ꒰ঌ♡໒꒱ ɞ", "ʚ ♱ ɞ", "ʚ ✩ ɞ", "ʚ ᧔♡᧓ ɞ", "ʚ 𓂃♡ ɞ", "ʚ 𝜗𝜚 ɞ", "ʚ ☾ ɞ", "ʚ ❀ ɞ", "ʚ ꔫ ɞ", "ʚ ♬ ɞ", "ʚ ♧ ɞ", "⋆｡˚୨ ♡ ୧˚｡⋆", "⋆｡˚୨ ୨୧ ୧˚｡⋆", "⋆｡˚୨ ✧ ୧˚｡⋆", "⋆｡˚୨ ꕤ ୧˚｡⋆", "⋆｡˚୨ ꒰ঌ♡໒꒱ ୧˚｡⋆", "⋆｡˚୨ ♱ ୧˚｡⋆"]], ["Red", "赤", "推しカラー メンカラ color colour 赤", "Emoji Combos", ["🍒🌹🎸🍓", "🎸 𓂃 💌", "🥀⋆｡˚🍒", "꒰ა 🍓 ໒꒱", "🎀💋❤️", "🌹 ⊹ ࣪ ˖ 🍎", "❤️🎧🎸", "💋♡💌♡💋", "🍎🍓🪄", "୨୧ 🍒🎀 ୨୧"]], ["Blue", "青", "推しカラー メンカラ color colour 青", "Emoji Combos", ["🦋🫐🧊🌊", "🧊 𓂃 🐬", "💙⋆｡˚🦋", "꒰ა 🌊 ໒꒱", "🪼🌀💎", "🫐 ⊹ ࣪ ˖ 🐋", "💎🎧🧊", "🌀♡🐬♡🌀", "🐋🌊🪄", "୨୧ 🦋🪼 ୨୧"]], ["Pink", "ピンク", "推しカラー メンカラ color colour ピンク", "Emoji Combos", ["🩰🎀🦢🩷", "🦢 𓂃 🪞", "🌷⋆｡˚🩰", "꒰ა 🩷 ໒꒱", "🌸💗🍥", "🎀 ⊹ ࣪ ˖ 💒", "🍥🎧🦢", "💗♡🪞♡💗", "💒🩷🪄", "୨୧ 🩰🌸 ୨୧"]], ["Purple", "紫", "推しカラー メンカラ color colour 紫", "Emoji Combos", ["🔮🪻🌙💜", "🌙 𓂃 ☂️", "🍇⋆｡˚🔮", "꒰ა 💜 ໒꒱", "🦄🪄🪩", "🪻 ⊹ ࣪ ˖ 👾", "🪩🎧🌙", "🪄♡☂️♡🪄", "👾💜🪄", "୨୧ 🔮🦄 ୨୧"]], ["Yellow", "黄色", "推しカラー メンカラ color colour 黄色", "Emoji Combos", ["🧸🍯🌼💛", "🌼 𓂃 🍋", "🌙⋆｡˚🧸", "꒰ა 💛 ໒꒱", "🐝🐣⭐", "🍯 ⊹ ࣪ ˖ 🌻", "⭐🎧🌼", "🐣♡🍋♡🐣", "🌻💛🪄", "୨୧ 🧸🐝 ୨୧"]], ["Green", "緑", "推しカラー メンカラ color colour 緑", "Emoji Combos", ["🍃🥝🧚💚", "🧚 𓂃 🍐", "🌿⋆｡˚🍃", "꒰ა 💚 ໒꒱", "🍏🌱🍀", "🥝 ⊹ ࣪ ˖ 🐢", "🍀🎧🧚", "🌱♡🍐♡🌱", "🐢💚🪄", "୨୧ 🍃🍏 ୨୧"]], ["White", "白", "推しカラー メンカラ color colour 白", "Emoji Combos", ["🪽🫧🕊️🤍", "🕊️ 𓂃 🐚", "🦢⋆｡˚🪽", "꒰ა 🤍 ໒꒱", "🐇❄️🥛", "🫧 ⊹ ࣪ ˖ ☁️", "🥛🎧🕊️", "❄️♡🐚♡❄️", "☁️🤍🪄", "୨୧ 🪽🐇 ୨୧"]], ["Black", "黒", "推しカラー メンカラ color colour 黒", "Emoji Combos", ["🎱🐈‍⬛🕯️🖤", "🕯️ 𓂃 🐦‍⬛", "🎧⋆｡˚🎱", "꒰ა 🖤 ໒꒱", "🕷️🎬🕶️", "🐈‍⬛ ⊹ ࣪ ˖ 🦇", "🕶️🎧🕯️", "🎬♡🐦‍⬛♡🎬", "🦇🖤🪄", "୨୧ 🎱🕷️ ୨୧"]], ["Orange", "オレンジ", "推しカラー メンカラ color colour オレンジ", "Emoji Combos", ["🍊🧡🦊🎃", "🦊 𓂃 🏀", "🥕⋆｡˚🍊", "꒰ა 🎃 ໒꒱", "🍑🏵️🌅", "🧡 ⊹ ࣪ ˖ 🐯", "🌅🎧🦊", "🏵️♡🏀♡🏵️", "🐯🎃🪄", "୨୧ 🍊🍑 ୨୧"]], ["Sky blue", "水色", "推しカラー メンカラ color colour 水色", "Emoji Combos", ["🩵🫧🪽🧊", "🪽 𓂃 ☁️", "🪼⋆｡˚🩵", "꒰ა 🧊 ໒꒱", "🛁💠🐬", "🫧 ⊹ ࣪ ˖ 🐳", "🐬🎧🪽", "💠♡☁️♡💠", "🐳🧊🪄", "୨୧ 🩵🛁 ୨୧"]], ["Fan captions", "投稿テンプレ", "投稿 誕生日 当選祈願 現場 生誕祭 飾り線 birthday captions", "Text Deco", ["꒰ঌ 本日の推し ໒꒱", "꒰ঌ 当選祈願 ໒꒱", "꒰ঌ 生誕祭 ໒꒱", "꒰ঌ 推しが尊い ໒꒱", "꒰ঌ 遠征記録 ໒꒱", "꒰ঌ Happy Birthday ໒꒱", "꒰ঌ My Bias ໒꒱", "꒰ঌ Live Memories ໒꒱", "꒰ঌ Best Day Ever ໒꒱", "꒰ঌ Fan Diary ໒꒱", "꒰ঌ Anniversary ໒꒱", "୨୧ ┈ 本日の推し ┈ ୨୧", "୨୧ ┈ 当選祈願 ┈ ୨୧", "୨୧ ┈ 生誕祭 ┈ ୨୧", "୨୧ ┈ 推しが尊い ┈ ୨୧", "୨୧ ┈ 遠征記録 ┈ ୨୧", "୨୧ ┈ Happy Birthday ┈ ୨୧", "୨୧ ┈ My Bias ┈ ୨୧", "୨୧ ┈ Live Memories ┈ ୨୧", "୨୧ ┈ Best Day Ever ┈ ୨୧", "୨୧ ┈ Fan Diary ┈ ୨୧", "୨୧ ┈ Anniversary ┈ ୨୧", "✧･ﾟ 本日の推し ･ﾟ✧", "✧･ﾟ 当選祈願 ･ﾟ✧", "✧･ﾟ 生誕祭 ･ﾟ✧", "✧･ﾟ 推しが尊い ･ﾟ✧", "✧･ﾟ 遠征記録 ･ﾟ✧", "✧･ﾟ Happy Birthday ･ﾟ✧", "✧･ﾟ My Bias ･ﾟ✧", "✧･ﾟ Live Memories ･ﾟ✧", "✧･ﾟ Best Day Ever ･ﾟ✧", "✧･ﾟ Fan Diary ･ﾟ✧", "✧･ﾟ Anniversary ･ﾟ✧", "♡₊˚ 本日の推し ˚₊♡", "♡₊˚ 当選祈願 ˚₊♡", "♡₊˚ 生誕祭 ˚₊♡", "♡₊˚ 推しが尊い ˚₊♡", "♡₊˚ 遠征記録 ˚₊♡", "♡₊˚ Happy Birthday ˚₊♡", "♡₊˚ My Bias ˚₊♡", "♡₊˚ Live Memories ˚₊♡", "♡₊˚ Best Day Ever ˚₊♡", "♡₊˚ Fan Diary ˚₊♡", "♡₊˚ Anniversary ˚₊♡", "⋆⭒˚｡ 本日の推し ｡˚⭒⋆", "⋆⭒˚｡ 当選祈願 ｡˚⭒⋆", "⋆⭒˚｡ 生誕祭 ｡˚⭒⋆", "⋆⭒˚｡ 推しが尊い ｡˚⭒⋆", "⋆⭒˚｡ 遠征記録 ｡˚⭒⋆", "⋆⭒˚｡ Happy Birthday ｡˚⭒⋆"]]],fanList=[];
+for(const [fan,[en,ja,keys,category,values]] of fanPacks.entries()){
+ if(!groups[category]){groups[category]=[1,[["Classic","定番",""]]];for(const t of data[category])catalog.get(t).group=0}
+ const group=groups[category][1].length;
+ groups[category][1].push([en,ja,keys]);
+ for(const text of values){
+  catalog.set(text,{category,fan,group,words:[text,en,ja,keys,category,labels[tabs.indexOf(category)],'推し活 オタ活 fandom kpop'].join(' ').toLowerCase()});
+  data[category].push(text);fanList.push(text)
+ }
+}
+groups.Fandom=[1,fanPacks];
 const more=document.getElementById('more');
 const batch=48;
 let limit=batch,selected=-1;
@@ -482,7 +556,7 @@ if(cinema||groups[current]){
  [cinema?(jp?'全作品':'All films'):(jp?'すべての'+nameOf(current):'All '+current.toLowerCase()),...names].forEach((label,i)=>{
  const option=document.createElement('option');
  option.value=String(i-1);
- const count=(cinema?movieItems:data[current]).filter(t=>!i||catalog.get(t)[cinema?'movie':'group']===i-1).length;
+ const count=(cinema?movieItems:current==='Fandom'?fanList:data[current]).filter(t=>!i||catalog.get(t)[cinema?'movie':current==='Fandom'?'fan':'group']===i-1).length;
  option.textContent=label+' ('+count+')';
  styles.appendChild(option);
  });
@@ -493,7 +567,7 @@ nav.replaceChildren();
 tabs.forEach(name=>{
 const b=document.createElement("button");
 b.className="tab"+(current===name?" active":"");
-if(name==='Movies')b.className+=' cinema';
+if(name==='Movies'||name==='Fandom')b.className+=' cinema';
 b.textContent=name==='Movies'?'✧  '+(jp?'映画モチーフ':'Movie collection')+'  ✧':nameOf(name);
 b.setAttribute('aria-pressed',String(current===name));
 b.onclick=()=>{
@@ -517,6 +591,8 @@ if(current==="All"){
 items=Object.values(data).flat();
 }else if(current==='Movies'){
 items=movieItems;
+}else if(current==='Fandom'){
+items=fanList;
 }else if(current==="Favorites"){
 items=favorites;
 }else if(current==="Recent"){
@@ -529,7 +605,7 @@ const normalizeTitle=x=>x.normalize('NFKC').replace(/[・.\s]/g,'').toLowerCase(
 const tokens=q.split(/\s+/);
 items=items.filter(t=>{
  const info=catalog.get(t);
- if(selected!==-1 && info?.[current==='Movies'?'movie':'group']!==selected)return false;
+ if(selected!==-1 && info?.[current==='Movies'?'movie':current==='Fandom'?'fan':'group']!==selected)return false;
  return tokens.every(word=>(info?.words||t).includes(word)||(info?.movie!=null && normalizeTitle(word) && normalizeTitle(info.words).includes(normalizeTitle(word))));
 });
 more.hidden=items.length<=limit;
@@ -544,7 +620,7 @@ return;
 items.forEach(t=>{
 const card=document.createElement("div");
 const cat=catalog.get(t)?.category;
-card.className="card"+(cat==="Dividers"?" divider":cat==="Symbols"?" symbol":cat==="Kaomoji"?" face"+(Array.from(t).length>12?" long":""):"");
+card.className="card"+(catalog.get(t)?.fan!=null?" fan":"")+(cat==="Dividers"?" divider":cat==="Symbols"?" symbol":cat==="Kaomoji"?" face"+(Array.from(t).length>12?" long":""):"");
 
 const copy=document.createElement("button");
 copy.className="copy";
@@ -598,17 +674,36 @@ document.getElementById("search")
 .addEventListener("input",render);
 
 const measurementId='G-F9DLH1Q5W6', choiceKey='cc-analytics-v1';
-const privacyPanel=document.getElementById('privacy');
+const privacyPanel=document.getElementById('privacy'),policyBox=document.getElementById('policy');
 let analyticsActive=false;
 function translatePrivacy(j){
+ document.getElementById('later').setAttribute('aria-label',j?'今は選ばずに閉じる':'Close without choosing');
  const labels={
- notice:j?'Cookieを使って、Google アナリティクスで訪問状況とコピーされた素材を集計してもいいですか？ サイト内の検索語は送りません。':'May we use Google Analytics cookies to measure visits and see which items are copied? We don’t send your site searches.',
- details:j?'Googleのデータ利用について':'How Google uses data',
+ notice:j?'Google AnalyticsのCookieで訪問と素材のコピーを集計してもいいですか？':'Allow Google Analytics cookies to measure visits and copies?',
+ learn:j?'詳細':'Details',privacyLink:j?'プライバシー':'Privacy',
+ policyTitle:j?'プライバシーとアクセス解析':'Privacy & analytics',
+ localInfo:j?'どちらを選んでも、すべての機能を使えます。言語、解析の選択、お気に入り、コピー履歴はこのブラウザに保存します。写真の変換は端末内で行います。':'All features work either way. This browser stores your language, analytics choice, favorites and copy history. Photos are processed on your device.',
+ gaInfo:j?'許可すると、Google AnalyticsがCookieを使い、閲覧ページ、参照元サイト、端末情報、コピーした掲載素材と種類などをGoogleに送信します。利用状況を把握し、素材選びに役立てます。サイト内検索語、変換用の入力文や写真は解析に送りません。':'If you allow cookies, Google Analytics receives page views, referring sites, device information and copied catalog items and categories to help us improve the collection. We do not send site searches, text entered for conversion or photos to analytics.',
+ cfText:j?'Googleの設定とは別に、Cloudflare Web AnalyticsがCookieを使わずに、閲覧ページ、参照元、表示速度などを集計し、サイトの改善に役立てます。':'Separately from Google, Cloudflare Web Analytics measures page visits, referrers and loading performance without cookies to help improve this site.',
+ choiceInfo:j?'Google Analyticsの許可はページ下部の「アクセス解析の設定」でいつでも変更できます。':'You can change your Google Analytics choice at any time in Analytics settings in the footer.',
+ closePolicy:j?'閉じる':'Close',details:j?'Googleのデータ利用について ↗':'How Google uses data ↗',
  preferences:j?'アクセス解析の設定':'Analytics settings',
  accept:j?'許可する':'Allow',deny:j?'許可しない':'Decline'
  };
  for(const [id,label] of Object.entries(labels))document.getElementById(id).textContent=label;
 }
+for(const id of ['learn','privacyLink'])document.getElementById(id).onclick=()=>policyBox.showModal();
+document.getElementById('closePolicy').onclick=()=>policyBox.close();
+function spaceForChoice(){
+ document.documentElement.style.setProperty('--cc-space',privacyPanel.offsetHeight+'px');
+}
+new ResizeObserver(spaceForChoice).observe(privacyPanel);
+function choiceLater(){try{return sessionStorage.getItem('cc-later')==='1'}catch{return false}}
+document.getElementById('later').onclick=()=>{
+ if(!['yes','no'].includes(load(choiceKey)))try{sessionStorage.setItem('cc-later','1')}catch{}
+ privacyPanel.hidden=true;spaceForChoice();spaceForChoice()
+};
+
 function gtag(){window.dataLayer.push(arguments)}
 function startAnalytics(){
  if(analyticsActive || location.protocol!=='https:')return;
@@ -627,7 +722,7 @@ function startAnalytics(){
 }
 function chooseAnalytics(allow){
  save(choiceKey,allow?'yes':'no');
- privacyPanel.hidden=true;
+ privacyPanel.hidden=true;spaceForChoice();
  if(allow){startAnalytics();return}
  if(analyticsActive){
   analyticsActive=false;
@@ -639,7 +734,7 @@ function chooseAnalytics(allow){
 }
 document.getElementById('preferences').onclick=()=>{
  privacyPanel.hidden=false;
- privacyPanel.scrollIntoView({block:'center'});
+ spaceForChoice();
  document.getElementById('deny').focus({preventScroll:true});
 };
 document.getElementById('deny').onclick=()=>chooseAnalytics(false);
@@ -688,7 +783,7 @@ fontEl('fontClear').onclick=()=>{entry.value='';paintFonts();entry.focus()};
 document.getElementById('homeLogo').onclick=function(event){
  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
  event.preventDefault();
- document.getElementById('letters').open=false;document.getElementById('dots').open=false;
+ document.getElementById('letters').open=false;document.getElementById('dots').open=false;document.getElementById('lace').open=false;
  document.querySelector('.picks').open=false;
  document.getElementById('search').value='';
  current='All';
@@ -848,8 +943,8 @@ const dotTool=(()=>{
   const link=document.createElement('a');link.download=name;link.href=canvas.toDataURL();document.body.append(link);link.click();link.remove();
  };
  for(const r of [size,ink,invert,zoom])r.oninput=renderDot;
- panel.ontoggle=()=>{if(panel.open){letters.open=false;renderDot()}};
- letters.ontoggle=()=>{if(letters.open)panel.open=false};
+ panel.ontoggle=()=>{if(panel.open){el('lace').open=false;letters.open=false;renderDot()}};
+ letters.ontoggle=()=>{if(letters.open)el('lace').open=panel.open=false};
  el('dotCopy').onclick=async()=>{
   if(!raw.value||busy)return;
   try{await navigator.clipboard.writeText(raw.value);notify(t('Copied! ♡','コピーしました ♡'))}
@@ -858,10 +953,63 @@ const dotTool=(()=>{
  return {translate};
 })();
 
+const gallery=(()=>{
+ const entries=[[1, "Satin bow", "サテンリボン", "⠀⡔⠉⠑⢄⡀⠀⠀⠀⠀⢀⡠⠊⠉⢢\n⠀⡇⣀⠤⠤⣑⣢⡤⢤⣔⣊⠤⠤⣀⢸\n⠀⢏⣀⣀⣀⠤⣼⡧⢼⣧⠤⣀⣀⣀⡹\n⠀⠀⠀⠀⠀⡜⡎⠀⠀⢱⢣\n⠠⢤⠤⠤⠊⢱⠁⠀⠀⠈⡎⠑⠤⠤⡤⠄\n⠀⢰⣁⣀⠔⠁⠀⠀⠀⠀⠈⠢⣀⣈⡆", "⠀⠀⢀⠖⠉⠉⠑⠦⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠴⠊⠉⠉⠲⡀\n⠀⠀⡜⠀⠀⠀⠀⠀⠀⠓⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠚⠀⠀⠀⠀⠀⠀⢣\n⠀⠀⡇⠀⠀⠀⠀⠀⠑⠢⣀⠑⢆⡀⢀⣀⣀⡀⢀⡰⠊⣀⠔⠊⠀⠀⠀⠀⠀⢸\n⠀⠀⡇⣀⠤⠒⠉⠉⠉⠉⠒⠓⠤⢼⠃⠈⠁⠘⡧⠤⠚⠒⠉⠉⠉⠉⠒⠤⣀⢸\n⠀⠀⣷⠁⠀⡤⠒⠒⠊⠉⠉⢑⡠⢔⣧⣀⣀⣼⡢⢄⡊⠉⠉⠑⠒⠒⢤⠀⠈⣾\n⠀⠀⠈⠢⠤⠤⠤⠤⠤⠒⠊⢁⠎⢡⠒⠉⠉⠒⡌⠱⡈⠑⠒⠤⠤⠤⠤⠤⠔⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠃⢰⠁⠀⠀⠀⠀⠈⡆⠘⡄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡎⡤⡇⠀⠀⠀⠀⠀⠀⢸⢤⢱\n⠀⢀⣀⣀⠀⠀⢀⣀⠤⠋⢠⢻⠀⠀⠀⠀⠀⠀⠀⠀⡟⡄⠙⠤⣀⡀⠀⠀⣀⣀⡀\n⠀⠀⠙⠤⡉⠉⠁⠀⠀⡠⢃⠇⠀⠀⠀⠀⠀⠀⠀⠀⠸⡘⢄⠀⠀⠈⠉⢉⠤⠋\n⠀⠀⠀⢠⠃⠖⠒⠒⢉⠤⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠤⡉⠒⠒⠲⠘⡄\n⠀⠀⠀⠧⠔⠒⠒⠊⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠑⠒⠒⠢⠼"], [2, "Belle", "リボンの子猫", "⠀⠀⡖⠤⡀⠀⠀⠀⠀⠀⠀⢀⠤⡄\n⠀⠀⡇⡗⠍⠒⠒⠒⠒⠒⠊⠕⡇⡇\n⠀⠀⡕⢀⢀⡀⠀⠀⠀⢀⡀⢀⠀⡇\n⢀⣸⣀⡀⠛⠛⠁⣀⡀⠚⠛⠋⣀⣸⣀⡀\n⠀⡼⢤⠚⠀⠀⠐⠊⠒⠂⠀⠘⠒⡼⠤⡀\n⠀⠀⠈⠑⢢⠤⢤⡤⢤⡤⠤⡖⠉\n⠀⠀⠀⠀⠱⣀⡠⡾⢧⢄⣠⠃\n⠀⠀⠀⠀⠀⠀⠘⠀⠈⠃", "⠀⠀⠀⠀⢰⠒⠤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠤⡆\n⠀⠀⠀⠀⢸⠀⡀⠈⠲⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠔⠉⢀⠀⡇\n⠀⠀⠀⠀⢸⠀⡏⠓⢄⠀⠓⠒⠒⠉⠉⠉⠉⠉⠒⠒⠊⠁⢠⠚⢹⠀⡇\n⠀⠀⠀⠀⢸⠀⠑⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠀⡇\n⠀⠀⠀⠀⡸⠂⠀⠀⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠄⠀⠀⠀⢇\n⠀⠀⠀⢠⠃⠀⠀⠐⣄⠵⢲⠤⡀⠀⠀⠀⠀⠀⢀⠤⢲⠾⣀⠖⠀⠀⠸⡀\n⠀⠀⠀⡜⠀⠀⠀⠀⠈⠒⠚⠒⠁⠀⠀⠀⠀⠀⠈⠒⠚⠒⠉⠀⠀⠀⠀⡇\n⠀⠉⠉⢏⠒⠒⠒⠢⠀⠀⠀⠀⠀⠀⠐⣶⠂⠀⠀⠀⠀⠀⠀⠰⠒⠒⠒⡝⠉⠉⠉\n⠀⠀⣀⣘⣤⠤⠒⠒⠀⠀⠀⠀⠀⠑⠊⠉⠑⠊⠁⠀⠀⠀⠀⠐⠒⠢⢤⠧⣀⣀\n⠀⠀⠁⠀⠈⠢⣀⡔⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠢⣀⠴⠁⠀⠀⠀⠁\n⠀⠀⠀⠀⠀⠀⠀⠉⠒⡤⢤⣄⣀⣀⣀⣀⣀⣀⣀⣀⣠⣤⠔⠊⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⢰⠁⠀⠀⠈⠑⡦⣀⡠⡔⠊⠁⠀⠈⡆\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⢀⡤⢷⠖⢲⠧⣀⠀⠀⢀⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠁⡰⠃⠀⠀⠳⡀⠉⠉⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⠀⠀⠀⠀⠑"], [3, "First bloom", "一輪のバラ", "⠀⠀⠀⠀⡠⠒⢒⣒⣒⠒⠢⡀\n⠀⠀⠀⡏⠉⠉⠣⢴⠶⣧⠔⠊⢹\n⠀⠀⠀⠱⡀⠀⠀⠀⣿⠀⠀⢀⠎\n⠀⠀⠀⠀⠉⠒⠤⠼⡧⠔⠒⠁\n⠀⠰⡒⠤⠤⣀⠀⠀⡇⡤⢒⡩⠍⡹⠃\n⠀⠀⠘⢤⡓⠤⣑⢤⠿⠮⠥⠒⠋\n⠀⠀⠀⠀⠈⠉⢙⠟\n⠀⠀⠀⠀⠀⠀⠘", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠤⠤⠤⠤⠤⠒⠒⠒⠒⠤⡀\n⠀⠀⠀⠀⠀⠀⣀⣀⣰⣁⡀⠀⡠⠔⠒⠒⠒⠢⣀⠀⠀⠈⠱⡀⣀⣀\n⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠈⠙⠣⣀⠀⣖⠒⢒⡸⠀⢀⠤⠒⠉⠁⡜\n⠀⠀⠀⠀⠀⠀⢣⠀⠀⠀⠀⠀⠀⠀⠑⠢⡉⠉⡠⠊⠁⠀⠀⠀⠀⡇\n⠀⠀⠀⠀⠀⠀⠘⣄⠀⠣⡀⠀⠀⠀⠀⠀⢸⡋⠀⠀⠀⣠⠒⠀⡸\n⠀⠀⠀⠀⠀⠀⠀⠈⢆⡀⠈⠢⢄⣀⠀⢀⢇⠇⠀⠀⠘⠀⢀⠔⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⠢⣤⣀⣀⡁⠸⣜⣀⣀⠤⡔⠊⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣜⠤⠒⠊⠉⠉⢇⠈⠑⠢⢜⡄⠀⣀⣀⣀⣀⣀⡀\n⠀⠀⠀⢠⠤⢄⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⣠⠔⠊⠉⠀⠀⠀⠀⡠⠃\n⠀⠀⠀⠈⢆⠀⠀⠀⠈⠉⠒⠢⡀⠀⠀⠀⡎⢠⠊⢀⡠⠤⠒⠉⠁⣀⠖⠁\n⠀⠀⠀⠀⠀⠱⣀⠀⠑⠢⢄⠀⠈⠲⡀⢠⢳⣕⣒⣁⣀⣀⠤⠔⠊\n⠀⠀⠀⠀⠀⠀⠀⠑⠤⢄⡀⠉⠒⢤⡙⡜\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠑⡺⠓\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⢩⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠇"], [4, "Papillon", "蝶々", "⢠⠒⠢⢄⠀⠰⢤⠀⠀⡤⠆⠀⡠⠔⠒⡄\n⠸⡀⢠⠤⣉⠢⡀⢣⡜⢀⠔⣉⠤⡄⢀⠇\n⠀⠳⡈⠲⢄⣓⡌⢺⡗⢡⣚⡠⠖⢁⠞\n⠀⠀⠈⢲⠶⠖⣚⢾⡷⣓⠲⠶⡖⠁\n⠀⠀⢸⠁⣖⡩⠃⣾⣷⠘⢍⣲⠈⡇\n⠀⠀⠀⠑⠤⠤⠜⠈⠁⠣⠤⠤⠊", "⠀⡜⠉⠉⠑⠒⠤⡀⠀⠀⠀⠋⠑⢆⠀⠀⠀⠀⡰⠊⠙⠀⠀⠀⢀⠤⠒⠊⠉⠉⢣\n⠀⢣⠀⠈⠉⠂⠀⠈⠑⢄⡀⠀⠀⠀⢣⠀⠀⡜⠀⠀⠀⢀⡠⠊⠁⠀⠐⠉⠁⠀⡜\n⠀⠸⡀⠀⠀⡖⠢⢄⡀⠀⠈⠢⡀⠀⠀⡇⢸⠀⠀⢀⠔⠁⠀⢀⡠⠔⢲⠀⠀⢀⠇\n⠀⠀⢣⠀⢄⠘⣄⠀⠈⠑⢆⡀⠉⠦⡀⢷⡾⢀⠴⠉⢀⡰⠊⠁⠀⣠⠃⡠⠀⡜\n⠀⠀⠀⢣⡈⠂⠀⠓⠤⣀⡀⠘⢢⠀⠑⡇⢸⠊⠀⡔⠃⢀⣀⠤⠚⠀⠐⢁⡜\n⠀⠀⠀⠀⠈⠢⢌⡉⠂⠀⠨⠭⠭⠕⠀⡇⢸⠀⠪⠭⠭⠅⠀⠐⢉⡡⠔⠁\n⠀⠀⠀⠀⠀⠀⠀⣈⠭⠛⠛⠉⠉⠉⠙⣇⣸⠋⠉⠉⠉⠛⠛⠭⣁\n⠀⠀⠀⠀⠀⢠⠊⣀⠀⡠⠔⠊⡹⠁⠀⣧⣼⠀⠈⢏⠑⠢⢄⠀⣀⠑⡄\n⠀⠀⠀⠀⠀⢸⠀⠃⢸⠁⢀⠴⠁⠀⡸⢸⡇⢇⠀⠈⠦⡀⠈⡇⠘⠀⡇\n⠀⠀⠀⠀⠀⠘⢢⡀⠈⠉⠁⣀⠤⣠⠃⠸⠇⠘⣄⠤⣀⠈⠉⠁⢀⡔⠃\n⠀⠀⠀⠀⠀⠀⠀⠈⠑⠒⠤⠕⠊⠀⠀⠀⠀⠀⠀⠑⠪⠤⠒⠊⠁"], [1, "Ankle ribbons", "トウシューズの結び目", "⠀⠀⢠⠋⠑⢢⡀⠀⠀⢀⡔⠊⠙⡄\n⠀⠀⡇⠖⠒⠲⢼⣔⣢⡧⠖⠒⠲⢸\n⠀⠀⠈⠉⠉⢉⢗⠟⠻⡺⡉⠉⠉⠁\n⠀⠀⠀⠀⠀⡎⡸⠀⠀⢇⢱\n⠀⠀⠀⠀⠀⡇⢸⠀⠀⡇⢸\n⠀⢤⣤⠔⠚⢁⡜⠀⠀⢣⡈⠓⠢⣤⡤\n⠀⠀⠮⠤⠒⠃⠀⠀⠀⠀⠘⠒⠤⠵", "⠀⠀⠀⠀⠀⢀⠤⠒⠢⢄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠔⠒⠤⡀\n⠀⠀⠀⠀⠀⡜⠀⠀⠀⠀⠈⠣⢄⠀⠀⠀⠀⠀⠀⡠⠜⠁⠀⠀⠀⠀⢣\n⠀⠀⠀⠀⢰⠁⢀⡠⠤⢄⣀⣀⠈⠱⣀⢤⡤⣀⠎⠁⣀⣀⡠⠤⢄⡀⠈⡆\n⠀⠀⠀⠀⢸⠀⠃⠀⠀⠀⠒⠒⠫⣑⣺⣀⣀⣗⣊⠝⠒⠒⠀⠀⠀⠘⠀⡇\n⠀⠀⠀⠀⠈⠑⠒⠒⠒⠒⠒⠊⢉⡔⢊⠝⠫⡑⢢⡉⠑⠒⠒⠒⠒⠒⠊⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠃⢠⠃⠀⠀⠘⡄⠘⣄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⠁⠀⡇⠀⠀⠀⠀⢸⠀⠈⡆\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⢠⢤⠃⠀⠀⠀⠀⠘⡤⡄⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠈⡆⡇⠀⠀⠀⠀⢸⢰⠁⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⡇⡇⠀⠀⠀⠀⢸⢸⠀⡇\n⠀⠀⠀⠀⠀⠀⠀⢀⡠⠔⠃⣠⢃⠇⠀⠀⠀⠀⠸⡘⣄⠘⠢⢄⡀\n⠀⠀⠛⠭⢍⡉⠉⠁⣀⠤⠊⢀⠎⠀⠀⠀⠀⠀⠀⠱⡀⠑⠤⣀⠈⠉⢉⡩⠭⠛\n⠀⠀⠀⠀⢠⠃⠀⠋⣀⠤⠒⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠒⠤⣀⠙⠀⠘⡄\n⠀⠀⠀⠀⠓⠒⠊⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠑⠒⠚"], [2, "Moonlit kitten", "月夜の猫", "⠀⠀⠀⡦⢄⣀⣀⣀⡠⠔⡆⠀⡀\n⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⡇⢸⠸⣀⡀\n⠀⢩⠭⠿⡈⠉⠡⠌⢉⡜⠀⠈⠒⠒⠉\n⠀⠀⠀⢀⠏⠉⠉⠉⠙⢄⠀⠀⢀⠖⢢\n⠀⠀⠀⢸⠀⢰⠀⡔⠀⠀⢣⠀⢸⢠⠊\n⠀⠀⠀⢸⠀⢸⠀⡇⠀⠀⣸⣀⠎⡸\n⠀⠀⠀⠀⠉⠒⠓⠓⠒⠚⠒⠒⠊⠁", "⠀⠀⠀⠀⠀⠀⢠⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠔⡆\n⠀⠀⠀⠀⠀⠀⢸⠀⠙⠢⠤⠤⠤⠤⠤⠤⠤⠊⠁⠀⡇⠀⠀⢀⢶\n⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⡎⠀⢇\n⠀⠀⢀⣀⣀⠀⢸⡀⠀⢀⠀⢀⡀⠀⠀⡀⠀⣀⠀⢀⠇⠀⠀⣇⠀⠀⠑⠤⠤⣀\n⠀⠀⠀⠀⠀⢉⣹⣑⠀⠀⠉⠁⠀⣀⡀⠈⠉⠀⠀⡸⠀⠀⠀⠈⠒⠤⠔⠒⠉⠁\n⠀⠀⠀⠋⠉⠁⠀⠑⢢⣀⠀⠀⠀⠀⠀⠀⣀⡤⠊\n⠀⠀⠀⠀⠀⠀⠀⠀⡜⠀⠉⠉⠉⠉⠉⠉⠀⠙⡄⠀⠀⠀⠀⠀⠀⢀⡠⠔⠤⡀\n⠀⠀⠀⠀⠀⣀⣸⣰⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢢⠀⠀⠀⠀⠀⢸⠀⠀⢀⠞\n⠀⠀⠀⠀⠀⠀⠸⡎⠀⠀⠀⢠⠀⠀⢠⠄⠀⠀⠀⠀⠑⡄⠀⠀⠀⢸⠀⠀⡜\n⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⢸⠀⠀⢸⠀⠀⠀⠀⠀⠀⢱⠀⠀⠀⡜⠀⢸\n⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⢸⠀⠀⢸⠀⠀⠀⠀⠀⠀⢸⠀⠀⢠⠃⠀⡇\n⠀⠀⠀⠀⠀⠀⠀⠱⡴⡊⠁⠸⣀⠖⢺⠀⠀⠀⠀⠀⡰⠗⠒⠊⠁⢀⡰⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠒⠒⠚⠦⠤⠤⠤⠔⠒⠚⠒⠒⠒⠒⠊⠁"], [3, "Rosebud", "つぼみとリボン", "⠀⠀⠀⠀⠀⢀⠞⢏⠲⢄⣀\n⠀⠀⠀⠀⢠⠃⠀⢘⡔⠙⡄\n⠀⠀⠀⢷⠚⣤⣰⢁⠇⣰⠁⠀⢀⡀\n⠀⠀⠀⢀⣉⠒⠛⢟⠉⡠⠒⠉⡱⠁\n⠀⢠⣊⠁⠀⢉⣩⣞⣾⢤⡴⠮⡁\n⠀⠀⠀⠉⠉⣏⡠⠔⡾⡷⡒⠤⠵\n⠀⠀⠀⠀⠀⠀⠀⠞⠀⠇⠘⢄", "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠎⢏⠒⠢⡄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡰⠁⠀⠘⡄⠀⠈⠱⡀⣀⡀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡜⠁⠀⠀⠀⢱⠀⣀⠖⢹\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⡸⠀⠀⠀⠀⠀⡤⡏⠀⠀⠀⡇\n⠀⠀⠀⠀⠀⠀⢰⠢⠤⣣⡀⠀⠀⢀⠎⠀⡇⠀⠀⢠⠃\n⠀⠀⠀⠀⠀⠀⠈⢣⠀⠈⠫⣑⣄⡜⠀⢰⠁⠀⢠⠎⠀⠀⠀⠀⢀⣀⣀\n⠀⠀⠀⠀⠀⠀⠀⠀⠉⠒⠤⠬⣑⣿⡴⠥⠔⠊⠁⠀⡠⠤⠒⠉⠁⢀⠎\n⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⡀⠀⠀⠀⠱⡀⠀⠀⡔⠊⣀⠴⠊⠉⢠⠊\n⠀⠀⠀⠀⡠⠚⠉⠀⠀⠀⠈⠉⠉⠒⠢⣜⡄⡜⠀⠀⠁⢀⡠⠎⠁\n⠀⠀⠀⠸⢄⣀⠀⠀⠈⠉⢉⢭⡭⠵⠭⣀⣈⢷⠒⣒⠭⠕⠒⠢⢄\n⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⡏⠁⠀⠀⠀⣀⠤⡟⡿⡢⠤⣀⡀⠀⠈⡆\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢱⣀⠤⠒⠉⢀⠞⠀⡇⠘⢄⠀⠈⠉⠒⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠊⠀⠀⡇⠀⠈⠢⡀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⠀⠀⠀⠑⠀⠀⠀⠑⠄"], [4, "Lace wings", "レースの羽", "⢰⠋⡉⠑⢢⠐⢤⠀⠀⡤⠂⡔⠊⢉⠙⡆\n⠈⡆⢟⠤⡀⠣⡀⢇⡸⢀⠜⢀⠤⡻⢰⠁\n⠀⠘⢌⠣⡉⠦⡱⣸⣇⢎⠴⢉⠜⡡⠃\n⠀⠀⠣⠤⣬⡭⠵⣸⣇⠮⢭⣥⠤⠜\n⠀⠀⠀⡞⢠⢒⠏⣿⣿⠹⡒⡄⢳\n⠀⠀⠀⠣⡌⢡⠔⠉⠉⠢⡌⢡⠜\n⠀⠀⠀⠀⠟⠁⠀⠀⠀⠀⠈⠻", "⠀⠀⡔⠒⠒⠢⠤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠤⠔⠒⠒⢢\n⠀⢸⠀⠀⠀⠀⠀⡀⠙⢄⠀⠈⠒⣄⠀⠀⠀⠀⣠⠒⠁⠀⡠⠋⢀⠀⠀⠀⠀⠀⡇\n⠀⢸⠀⠀⡗⢄⠀⠈⠢⠀⢣⠀⠀⠈⢆⠀⠀⡰⠁⠀⠀⡜⠀⠔⠁⠀⡠⢺⠀⠀⡇\n⠀⠀⢇⠀⠸⡀⠑⢄⠀⠀⠀⠳⡀⠀⠸⡀⢀⠇⠀⢀⠞⠀⠀⠀⡠⠊⢀⠇⠀⡸\n⠀⠀⠈⢆⠀⠙⣄⠀⠑⢄⠀⠀⠱⡀⠀⣇⣸⠀⢀⠎⠀⠀⡠⠊⠀⣠⠋⠀⡰⠁\n⠀⠀⠀⠀⠣⡀⠈⠫⡦⢄⡑⢄⠀⠘⡄⡹⢏⢠⠃⠀⡠⢊⡠⢴⠝⠁⢀⠜\n⠀⠀⠀⠀⢠⠃⠀⣀⣈⡑⠛⠶⠵⢄⠈⡇⢸⠁⡠⠮⠶⠛⢊⣁⣀⠀⠘⡄\n⠀⠀⠀⠀⠀⠑⠦⠤⠤⢬⣤⠤⠤⠤⢀⡇⢸⡀⠤⠤⠤⣤⡥⠤⠤⠴⠊\n⠀⠀⠀⠀⠀⠀⢀⡰⠊⠁⢀⡠⢤⠄⢸⡇⢸⡇⠠⡤⢄⡀⠈⠑⢆⡀\n⠀⠀⠀⠀⠀⠀⡎⠀⠀⡜⠁⢀⠎⠀⢸⢱⡎⡇⠀⠱⡀⠈⢣⠀⠀⢱\n⠀⠀⠀⠀⠀⠀⢇⠀⠀⠓⠒⠉⣀⢀⠇⠸⠇⠸⡀⣀⠉⠒⠚⠀⠀⡸\n⠀⠀⠀⠀⠀⠀⠈⠑⢤⠀⠀⡠⠕⠊⠀⠀⠀⠀⠑⠪⢄⠀⠀⡤⠊⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⡜⡠⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢄⢣\n⠀⠀⠀⠀⠀⠀⠀⠀⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙"], [5, "A", "A", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠀⠀⠀⠀⢀⣾⡄\n⠀⠀⠀⠀⠀⠀⠀⠀⡠⠃⣿⡇\n⠀⠀⠀⠀⠀⠀⢀⣜⣁⣀⣿⡇\n⠀⠀⠀⠀⠀⣠⠊⠀⠀⠀⣿⡇\n⠀⣄⠀⠀⠴⢧⡄⠀⠀⢤⣿⠷⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠏⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡼⠁⠀⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠀⠀⠀⣿⣿⣇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡴⠋⠀⠀⠀⠀⣿⣿⣿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡞⠉⠉⠉⠉⠉⠉⢻⣿⣿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠋⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⠃⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡀\n⠀⠀⡀⠀⠀⣄⡀⠠⠴⠿⠿⠦⡤⠀⠀⠀⠀⠀⠤⠴⠾⠿⠿⠷⠄⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "B", "B", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠀⢉⣿⠏⠉⢹⣷⡀\n⠀⠀⠀⠀⠀⠀⣸⡿⠀⠀⣸⠟\n⠀⠀⠀⠀⠀⢀⣿⠗⠚⠛⣷⡄\n⠀⠀⠀⠀⠀⣸⡿⠀⠀⠀⣿⡟\n⠀⣄⠀⠀⠴⢿⡧⠤⠴⢞⣋⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠠⢤⣤⣤⣤⡤⠤⠤⣤⣤⣄\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟⠀⠀⠀⠀⢹⣿⣷⡄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃⠀⠀⠀⠀⢸⣿⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏⠀⠀⠀⠀⢀⣾⣿⠏\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⣁⣀⣀⣠⡴⠟⠋\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏⠉⠉⠉⠉⠻⣿⣶⣄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁⠀⠀⠀⠀⠀⢸⣿⣿⡄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡇⠀⠀⠀⠀⠀⠀⣸⣿⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⠀⠀⠀⠀⠀⠀⣰⣿⡿⠋\n⠀⠀⡀⠀⠀⣄⡀⠠⡤⠶⠿⠿⠿⢤⣤⡤⠶⠶⠿⠛⠉⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "C", "C", "⠀⢀⣰⣀⠀⠀⠀⠀⠀⡀\n⠀⠀⠘⠀⠀⢀⣴⠟⠉⠉⠙⡾\n⠀⠀⠀⠀⣰⡿⠁⠀⠀⠀⠀⠃\n⠀⠀⠀⢠⣿⠇\n⠀⠀⠀⠘⣿⡀⠀⠀⠀⣰⠇\n⠀⣄⠀⠀⠙⢓⡦⠖⠊⢙⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠀⠀⢀⣠⣤⠤⠴⠤⣤⣀⠀⢠⡄\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⢀⣠⣾⡿⠋⠀⠀⠀⠀⠀⠹⣷⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣿⣿⠋⠀⠀⠀⠀⠀⠀⠀⠀⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛\n⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡏\n⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠\n⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⣰⡟\n⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣧⠀⠀⠀⠀⠀⠀⢀⣴⣿⠃\n⠀⠀⡀⠀⠀⣄⡀⠀⠀⠙⠻⠷⠦⠤⠤⠴⠚⠉⠀⠟⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "D", "D", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠈⣿⡟⠉⠉⠙⢶⡄\n⠀⠀⠀⠀⠀⢰⣿⠁⠀⠀⠀⢸⣿\n⠀⠀⠀⠀⠀⣾⡏⠀⠀⠀⠀⣿⡏\n⠀⠀⠀⠀⢰⣿⠁⠀⠀⢀⣼⠏\n⠀⣄⠀⠤⠿⢯⡤⠤⠖⢋⣁⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠤⣤⣤⣤⣤⠤⠤⠤⠤⣤⣤⣀\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃⠀⠀⠀⠀⠀⠉⢻⣿⣦\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁⠀⠀⠀⠀⠀⠀⠀⣰⣿⡟⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏⠀⠀⠀⠀⠀⢀⣠⣾⠟⠉\n⠀⠀⡀⠀⠀⣄⣠⠴⠾⠿⠿⠧⢤⣤⠤⠶⠾⠛⠉⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "E", "E", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠀⢹⣿⠋⠉⠉⢹⠃\n⠀⠀⠀⠀⠀⠀⣾⡏⠀⣰⠀⠈\n⠀⠀⠀⠀⠀⢰⣿⠓⢺⡇\n⠀⠀⠀⠀⠀⣾⡏⠀⠈⠀⣰\n⠀⣄⠀⠠⠼⢿⡧⠤⠤⢶⣏⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠤⣤⣤⣤⣤⡤⠤⠤⠤⠤⣤⣤⣤\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃⠀⠀⠀⠀⠀⠈⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁⠀⠀⢀⡶\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏⠀⢀⣠⣾⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠉⠉⠉⢻⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡏⠀⠀⠀⢸⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⠀⠀⠀⠀⠀⠀⠀⢀⣾\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡇⠀⠀⠀⠀⠀⠀⢀⣾⡇\n⠀⠀⡀⠀⠀⣄⡀⢤⡴⠿⠿⠿⠧⠤⠤⠤⠤⠴⠶⠿⡿⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "F", "F", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠀⢹⣿⠋⠉⠉⢻⠃\n⠀⠀⠀⠀⠀⠀⣾⡏⠀⣠⠀⠘\n⠀⠀⠀⠀⠀⢰⣿⠓⢲⡏\n⠀⠀⠀⠀⠀⣾⡏⠀⠈⠁\n⠀⣄⠀⠠⠼⢿⡧⠀⠀⢀⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠤⣤⣤⣤⣤⡤⠤⠤⠤⢤⣤⣤⣤\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃⠀⠀⠀⠀⠀⠈⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟⠀⠀⠀⠀⠀⠀⢀⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁⠀⠀⠀⣴⠀⠀⠈⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏⠀⠀⢀⣼⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠛⠛⠛⢿⣿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡏⠀⠀⠀⢸⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⠀⠀⠀⠀⠈\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡇\n⠀⠀⡀⠀⠀⣄⡀⠤⠴⠿⠿⠿⠷⠤⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "G", "G", "⠀⢀⣰⣀⠀⠀⠀⠀⠀⡀\n⠀⠀⠘⠀⠀⢀⡴⠋⠉⠉⠙⣶⠃\n⠀⠀⠀⠀⣰⡿⠁⠀⠀⠀⠀⠋\n⠀⠀⠀⢠⣿⠃⠀⠀⠠⢤⣤⠄\n⠀⠀⠀⠘⣿⡀⠀⠀⠀⣼⡏\n⠀⣄⠀⠀⠈⢓⡶⠔⠚⢙⣁⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠀⠀⣀⣠⡤⠤⠶⠤⣤⣀⠀⢀⡄\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⢀⣴⡾⠋⠁⠀⠀⠀⠀⠀⠙⣷⣾⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡏\n⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃⠀⠀⠀⠀⠀⢀⣀⣀⣀⣀⣀⣀\n⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⢙⣿⣿⡟⠁\n⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁\n⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⡄⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏\n⠀⠀⡀⠀⠀⣄⡀⠀⠀⠙⠻⠶⠦⠤⠤⠴⠖⠋⠀⠻⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "H", "H", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠈⣹⡿⠉⠀⠀⢉⣿⠏⠁\n⠀⠀⠀⠀⢀⣿⠇⠀⠀⠀⣸⡿\n⠀⠀⠀⠀⣸⡿⠒⠒⠒⢒⣿⠇\n⠀⠀⠀⢀⣿⠇⠀⠀⠀⣼⡿\n⠀⣄⠠⠾⠿⢤⡀⠀⠴⢿⣧⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠠⢤⣤⣤⣤⣤⠤⠄⠀⠀⠀⠠⢤⣤⣤⣤⣤⠤⠄\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⣿⣿⡿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟⠉⠉⠉⠉⠉⠉⠉⢉⣿⣿⡏\n⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁\n⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏\n⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⠁\n⠀⠀⡀⠀⠠⣤⡶⠿⠿⠿⠦⡄⠀⠀⠀⠠⠤⠶⠿⠿⠿⠦⠄⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "I", "I", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠀⠀⠈⣽⡿⠉\n⠀⠀⠀⠀⠀⠀⠀⢠⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⣼⡟\n⠀⠀⠀⠀⠀⠀⢠⣿⠃\n⠀⣄⠀⠀⠀⢤⡾⠿⠄⢀⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠀⠀⠀⠤⣤⣤⣤⣤⡤⠤\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏\n⠀⠀⡀⠀⠀⣄⡀⠀⠀⠀⠤⠴⠾⠿⠿⠷⢤⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "J", "J", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⡞⠛⠳⠤⣤⠚⠁\n⠀⠀⠀⠀⠀⠈⢀⣀⣾⡁\n⠀⠀⠀⠀⠀⠀⠀⣼⠇\n⠀⠀⠀⠀⠀⠀⢠⡿\n⠀⣄⠀⠀⠘⢧⡚⠁⠀⢀⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⢀⣤⣤⣤⣀⠀⠀⠀⠀⠀⠀⢀⣤\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⣿⠛⠙⠛⠻⠷⣦⣤⡤⢴⠖⠋\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢦⡄⠀⠀⠀⠀⣠⡾⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⡿⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠒⠒⣾⣿⠓⠒⠂\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⠀⢀⣾⡿⠁\n⠀⠀⡀⠀⠀⣄⡀⠀⠀⠿⢿⡤⠾⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "K", "K", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠈⣽⡟⠉⠀⣰⠹⠟\n⠀⠀⠀⠀⠀⢠⣿⠃⠀⣠⠃\n⠀⠀⠀⠀⠀⣼⡟⠉⢹⣦\n⠀⠀⠀⠀⢠⣿⠁⠀⢸⣿⢀⡄\n⠀⣄⠀⠐⠚⢛⡂⠀⠘⢿⣊⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⣤⣤⣤⣤⣤⣤⡄⠀⠀⠀⠀⣠⣴⣤⡀\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⢸⣿⣿⠏⠀⠀⠀⠀⠀⡼⠁⣿⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⡿⠀⠀⠀⠀⠀⣸⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⠃⠀⠀⠀⠀⣰⠏\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⡟⣠⣄⣀⣠⠖⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⠃⠉⠉⠙⣿⣷⡀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟⠀⠀⠀⠀⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠁⠀⠀⠀⠀⣿⣿⡇⠀⠀⣤\n⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡏⠀⠀⠀⠀⠀⣿⣿⡇⠀⣰⠃\n⠀⠀⡀⠀⠀⣄⡰⠶⠾⠿⠿⠷⠶⠀⠀⠀⠀⠻⠿⠿⠿⠃⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "L", "L", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠀⠈⣹⣿⠉\n⠀⠀⠀⠀⠀⠀⢀⣿⠇\n⠀⠀⠀⠀⠀⠀⣸⡿\n⠀⠀⠀⠀⠀⢀⣿⠇⠀⠀⠀⡴\n⠀⣄⠀⠀⠠⢾⡿⠤⠤⢤⣾⠇⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠀⠤⢤⣤⣤⣤⡤⠤\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⣿⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⣸⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⡿⠀⠀⠀⠀⠀⠀⠀⣴⡿\n⠀⠀⡀⠀⠀⣄⡀⠀⢠⣤⠾⠿⠿⠷⠤⠤⠤⠤⠴⠶⠿⣿⠇⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "M", "M", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠈⣿⣷⠀⠀⠀⢀⣾⡟⠁\n⠀⠀⠀⠀⢸⢸⣿⠀⠀⢠⢫⣿⠁\n⠀⠀⠀⠀⡏⠘⣿⠀⡰⠃⣼⡟\n⠀⠀⠀⢸⠁⠀⣿⡶⠁⢀⣿⠃\n⠀⣄⠐⠛⠂⢀⡛⠁⠰⢚⣛⠆⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠠⠤⣤⣤⣤⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣤⣤⡤⠄\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⢀⣼⣿⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡇⣿⣿⡇⠀⠀⠀⠀⠀⠀⢀⡞⣹⣿⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠀⢹⣿⣷⠀⠀⠀⠀⠀⢠⡟⢀⣿⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⢠⡇⠀⢸⣿⣿⠀⠀⠀⠀⣠⠏⠀⣸⣿⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⣼⠁⠀⠸⣿⣿⠀⠀⠀⣰⠋⠀⢀⣿⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⢠⡏⠀⠀⠀⣿⣿⡆⠀⣴⠃⠀⠀⣸⣿⡿\n⠀⠀⠀⠀⠀⠀⠀⣼⠁⠀⠀⠀⣿⣿⣇⡼⠁⠀⠀⢀⣿⣿⠇\n⠀⠀⠀⠀⠀⠀⢠⡏⠀⠀⠀⠀⢻⣿⡟⠁⠀⠀⠀⣸⣿⣿\n⠀⠀⡀⠀⠠⣶⡿⠷⠦⠄⠀⠀⠸⠟⠀⠀⠀⠤⠶⠿⠿⠿⠦⠄⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "N", "N", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠐⣶⣦⠀⠀⠀⡜⠻⠃\n⠀⠀⠀⠀⠀⢀⠇⢿⡆⠀⡸\n⠀⠀⠀⠀⠀⡸⠀⠘⣿⣀⠇\n⠀⠀⠀⠀⢀⠇⠀⠀⢹⡿\n⠀⣄⠘⠿⠊⢀⡀⠀⠀⢁⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⣀⠀⠀⣀⠀⠀⠀⠀⠀⠀⠀⠀⣠⢴⣶⣄\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠉⢹⣿⣿⡆⠀⠀⠀⠀⠀⠀⣴⠃⠸⠿⠏\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠸⣿⣿⡀⠀⠀⠀⠀⣰⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡇⠀⢻⣿⣧⠀⠀⠀⢀⡏\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠁⠀⠈⣿⣿⡆⠀⠀⣼⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡏⠀⠀⠀⠘⣿⣿⡀⢠⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠃⠀⠀⠀⠀⢹⣿⣧⣸\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡏⠀⠀⠀⠀⠀⠀⢿⣿⡏\n⠀⠀⠀⠀⠀⢠⣶⡄⢀⡾⠀⠀⠀⠀⠀⠀⠀⠘⣿⠁\n⠀⠀⡀⠀⠀⣽⡿⠷⠚⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "O", "O", "⠀⢀⣰⣀⠀⠀⠀⠀⠀⡀\n⠀⠀⠘⠀⠀⢠⡴⠋⠉⠉⢻⣦\n⠀⠀⠀⠀⣰⡿⠁⠀⠀⠀⢸⣿\n⠀⠀⠀⢠⣿⡇⠀⠀⠀⠀⣼⡟\n⠀⠀⠀⠘⣿⡇⠀⠀⠀⣴⠟⠁\n⠀⣄⠀⠀⠈⢛⡦⠖⠚⢁⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠀⠀⣀⣠⡤⠤⠦⣤⣤⣀\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⢀⣴⣾⠟⠁⠀⠀⠀⠀⠹⣿⣷⡄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⡀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⡿⠁\n⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⢀⣼⣿⠟\n⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⣿⡀⠀⠀⠀⠀⠀⣠⣾⠿⠋\n⠀⠀⡀⠀⠀⣄⡀⠀⠀⠈⠛⠿⠦⠤⠤⠶⠟⠋⠁⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "P", "P", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠀⢩⣿⠏⠉⠙⣷⡄\n⠀⠀⠀⠀⠀⠀⣼⡟⠀⠀⢰⣿⠃\n⠀⠀⠀⠀⠀⢠⣿⣧⠤⠴⠛⠁\n⠀⠀⠀⠀⠀⣼⡟\n⠀⣄⠀⠠⠴⢿⡧⠀⠀⢀⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠤⢤⣤⣤⣤⡤⠤⠤⣤⣤⣀\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡏⠀⠀⠀⠀⠹⣿⣷⡄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⡿⠀⠀⠀⠀⠀⠀⣿⣿⡷\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⠇⠀⠀⠀⠀⠀⢸⣿⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⡿⠀⠀⠀⠀⠀⣠⣿⡿⠋\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⣇⣀⣀⣤⡴⠾⠛⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⡟⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟\n⠀⠀⡀⠀⠀⣄⡀⢠⠤⠾⠿⠿⠷⢤⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "Q", "Q", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠀⣴⠞⠉⠉⠹⣶\n⠀⠀⠀⠀⠀⢸⣿⠀⠛⡳⢠⣿\n⠀⠀⠀⠀⠀⠀⠙⠒⠊⣠⠞⠁\n⠀⠀⠀⠀⡖⠲⣦⡤⠚⠁⢠⡄\n⠀⣄⠀⠀⠈⢁⡈⠛⠷⢶⣚⠁⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠀⠀⠀⣀⡤⠤⠶⠶⢤⣤⡀\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⢀⣴⡿⠋⠀⠀⠀⠀⠀⠹⣿⣧\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⡿⠀⠀⣠⣴⣤⠀⠀⠀⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠙⠛⢋⡇⠀⢠⣿⣿⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣿⣧⡀⠀⠀⣀⠞⠀⢀⣾⡿⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠛⠛⠉⠁⠀⣠⣾⠟⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡾⠟⠁\n⠀⠀⠀⠀⠀⠀⠀⢀⡖⠋⠛⢿⣶⣄⣀⡤⠞⠋⠀⠀⠀⣴⣦⡀\n⠀⠀⠀⠀⠀⠀⠀⠈⠳⠤⠤⠴⠛⢿⣿⣦⣄⡀⠀⠀⠀⢛⡿\n⠀⠀⡀⠀⠀⣄⡀⠀⠀⠀⠀⠀⠀⠀⠉⠻⠿⢿⠿⠿⠛⠉⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "R", "R", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⠀⢩⣿⠋⠉⢹⣷⡄\n⠀⠀⠀⠀⠀⠀⣼⡟⠀⠀⣸⠿⠁\n⠀⠀⠀⠀⠀⢠⣿⠓⠛⢿⣅\n⠀⠀⠀⠀⠀⣼⡟⠀⠀⢸⣿⢀\n⠀⣄⠀⠀⠒⢛⡓⠀⠀⢘⣿⠊⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠤⢤⣤⣤⣤⡤⠤⠤⣤⣤⣀\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠏⠀⠀⠀⠀⢹⣿⣷⡄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⡿⠀⠀⠀⠀⠀⢸⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⠇⠀⠀⠀⠀⢀⣾⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⡟⠀⠀⣀⣀⣴⡾⠟⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⠋⠙⠛⠛⢿⣶⣄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣿⡟⠀⠀⠀⠀⠈⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠃⠀⠀⠀⠀⢀⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡟⠀⠀⠀⠀⠀⢸⣿⣿⡇⠀⣼⠁\n⠀⠀⡀⠀⠀⣄⡀⠰⠶⠿⠿⠿⠷⠶⠀⠀⠀⠀⠀⠻⠿⡷⠞⠁⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "S", "S", "⠀⢀⣰⣀⠀⠀⠀⠀⢀⡀\n⠀⠀⠘⠀⠀⠀⣰⡎⠉⠉⢱⡎\n⠀⠀⠀⠀⠀⠀⢻⣷⡀⠀⠈\n⠀⠀⠀⠀⠀⠀⠀⠙⢿⣦⡀\n⠀⠀⠀⠀⢠⡇⠀⠀⠈⣿⡇\n⠀⣄⠀⠀⠘⢙⡲⠴⠒⢋⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠀⠀⢀⣠⡤⠤⠦⢤⣄⡀⢀⡄\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⣴⡿⠁⠀⠀⠀⠀⠈⢿⣿⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣇⠀⠀⠀⠀⠀⠀⢸⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣆⠀⠀⠀⠀⠀⠈\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⣿⣷⣄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣿⣿⣷⣄\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀⠀⠀⠀⠈⢻⣿⣿⣧\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡇⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⣷⡀⠀⠀⠀⠀⠀⢀⣿⣿⠋\n⠀⠀⡀⠀⠀⣄⡀⠀⠸⠋⠉⠛⠶⠤⠤⠤⠶⠟⠋⠁⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "T", "T", "⠀⢀⣰⣀\n⠀⠀⠘⠀⣠⠤⠤⢤⣀⣀⣀⠿\n⠀⠀⠀⠀⠛⠀⠀⣿⠇\n⠀⠀⠀⠀⠀⠀⢸⡟\n⠀⠀⠀⠀⠀⢀⣿⠃\n⠀⣄⠀⠀⠠⢼⡿⠄⠀⢀⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣤⡀\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⣀⣠⣤⣤⣤⣀⣀⣀⣀⠀⠀⢀⣀⣻⠟⠁\n⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⠀⠀⠀⠀⢰⣿⣿⠉⠉⠉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠛⠋⠀⠀⠀⠀⣾⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣿⡿\n⠀⠀⡀⠀⠀⣄⡀⠀⠠⠤⠶⠿⠿⠷⠤⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "U", "U", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠈⣿⡏⠁⠀⠀⢹⠋⠁\n⠀⠀⠀⠀⢸⡿⠀⠀⠀⠀⡞\n⠀⠀⠀⠀⣿⠇⠀⠀⠀⢰⠃\n⠀⠀⠀⢸⣿⠀⠀⠀⢀⠏\n⠀⣄⠀⠀⠛⢳⡶⠒⠁⢀⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠠⢤⣤⣤⣤⣤⠤⠄⠀⠀⠀⠠⢤⣤⣤⣤⠤\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⢸⠏\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⢸⠇\n⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠁⠀⠀⠀⠀⠀⠀⠀⠀⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⣸⠇\n⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⠁⠀⠀⠀⠀⠀⠀⠀⢀⡟\n⠀⠀⠀⠀⠀⠀⠀⣾⣿⡿⠀⠀⠀⠀⠀⠀⠀⢀⡾⠁\n⠀⠀⠀⠀⠀⠀⠀⢹⣿⣿⡀⠀⠀⠀⠀⠀⣠⠞⠁\n⠀⠀⡀⠀⠀⣄⡀⠀⠙⠻⠿⠶⡶⠶⠾⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "V", "V", "⠀⢀⣰⣀\n⠀⠀⠘⠀⢹⣿⠉⠀⠀⠀⣹⠋\n⠀⠀⠀⠀⠸⣿⠀⠀⠀⡴⠁\n⠀⠀⠀⠀⠀⣿⡇⢀⠞\n⠀⠀⠀⠀⠀⢿⣧⠋\n⠀⣄⠀⠀⠀⢘⡁⠀⠀⢀⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠡⣤⣤⣤⣤⡤⠄⠀⠀⠀⠀⠀⠠⢤⣤⣤⣤⠄\n⠀⠀⠀⠀⠀⠁⠀⠀⠘⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠋\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣇⠀⠀⠀⠀⠀⠀⠀⢀⡼⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⠀⠀⠀⠀⠀⠀⢠⠞\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡀⠀⠀⠀⠀⣰⠋\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⡇⠀⠀⢀⡼⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⢠⡞⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣠⠏\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡿⠃\n⠀⠀⡀⠀⠀⣄⡀⠀⠀⠀⠘⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "W", "W", "⠀⢀⣰⣀\n⠀⠀⠘⣿⡏⠀⠈⢿⡏⠁⠀⠈⡟⠁\n⠀⠀⠀⣿⡇⠀⠀⣼⣿⠀⠀⡜\n⠀⠀⠀⢸⣷⠀⡜⠘⣿⡄⡼⠁\n⠀⠀⠀⢸⣿⠞⠀⠀⣿⡿⠁\n⠀⣄⠀⠀⠋⢀⡀⠀⠘⢁⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠩⣯⣭⣥⣤⠤⠀⠀⠀⠠⣤⣤⣤⡤⠤⠀⠀⠀⠠⠤⣤⣤⣤⠄\n⠀⠀⠀⠀⠀⠹⣿⣿⡇⠀⠀⠀⠀⠀⢹⣿⣿⠀⠀⠀⠀⠀⠀⠀⣸⠟⠁\n⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀⠸⣿⣿⡆⠀⠀⠀⠀⠀⢠⠏\n⠀⠀⠀⠀⠀⠀⢿⣿⣷⠀⠀⠀⠀⠀⢠⣿⣿⡇⠀⠀⠀⠀⢠⡏\n⠀⠀⠀⠀⠀⠀⢸⣿⣿⠀⠀⠀⠀⢠⠏⢻⣿⣿⠀⠀⠀⢠⡟\n⠀⠀⠀⠀⠀⠀⠸⣿⣿⡄⠀⠀⣰⠏⠀⢸⣿⣿⡀⠀⢠⡟\n⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⣴⠃⠀⠀⠈⣿⣿⡇⢠⡟\n⠀⠀⠀⠀⠀⠀⠀⣿⣿⣧⡼⠁⠀⠀⠀⠀⢿⣿⣷⡞\n⠀⠀⠀⠀⠀⠀⠀⢸⣿⡿⠁⠀⠀⠀⠀⠀⢸⣿⡟\n⠀⠀⡀⠀⠀⣄⡀⠸⠟⠀⠀⠀⠀⠀⠀⠀⠘⡿⠀⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "X", "X", "⠀⢀⣰⣀⠀⠀⢀\n⠀⠀⠘⠀⠀⡜⠙⣿⡄⢀⠔⠹⠿\n⠀⠀⠀⠀⠀⠀⠀⢹⣧⠎\n⠀⠀⠀⠀⠀⠀⠀⣸⣿\n⠀⠀⠀⢀⡀⢀⠜⠉⣿⡀⠀⡄\n⠀⣄⠀⠻⠗⢁⡀⠀⠙⢷⣚⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⣠⣤⣶⣤⣀⠀⠀⠀⠀⠀⠀⣠⠤⣤⣤\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⣰⠋⠉⠙⣿⣿⡆⠀⠀⠀⣠⠞⠁⢸⣿⡿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠇⠀⠀⠀⢸⣿⣿⠀⢀⡼⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⢀⡞\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡟\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡞⢹⣿⣿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠏⠀⢸⣿⣿⠀⠀⠀⠀⣤\n⠀⠀⠀⠀⠀⠀⣴⣶⡆⠀⣠⠞⠁⠀⠀⠀⢿⣿⣇⠀⠀⣰⠇\n⠀⠀⡀⠀⠀⣄⡿⠿⠵⠞⠁⠀⠀⠀⠀⠀⠈⠻⠿⠿⠿⠋⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "Y", "Y", "⠀⢀⣰⣀\n⠀⠀⠘⢀⡞⢻⣧⠀⠀⡠⠊⠿⠂\n⠀⠀⠀⠈⠀⠀⣿⡇⡜\n⠀⠀⠀⠀⠀⠀⣽⡟\n⠀⠀⠀⠀⠀⢠⣿⠃\n⠀⣄⠀⠀⠤⢾⡿⠄⠀⢀⣀⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⣤⣶⣦⣄⠀⠀⠀⠀⠀⠀⠀⢀⣠⢴⣦⡄\n⠀⠀⠀⠀⠀⠁⠀⠀⣾⠉⠙⢿⣿⣧⠀⠀⠀⠀⠀⡴⠋⠀⣿⣿⠇\n⠀⠀⠀⠀⠀⠀⠀⢸⠃⠀⠀⠘⣿⣿⡆⠀⠀⢠⠞\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣷⠀⣰⠏\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣰⠃\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡏\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⣿⡇\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿\n⠀⠀⡀⠀⠀⣄⡀⠀⠠⠤⠶⠿⠿⠿⢤⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"], [5, "Z", "Z", "⠀⢀⣰⣀\n⠀⠀⠘⠀⠀⣴⠛⠻⢦⣤⢤⡴⠋\n⠀⠀⠀⠀⠀⠈⠂⠀⢀⠔⠁\n⠀⠀⠀⠀⠀⠀⢒⠖⠛⠒\n⠀⠀⠀⠀⢀⣔⣁⣀⠀⠘⣦\n⠀⣄⠀⠚⠋⢀⡀⠉⠻⢟⣃⠀⠠⢴⢄⡀\n⠀⠈⠒⠒⠤⣇⣈⣦⢴⣁⡠⠧⠒⠚⠁\n⠀⠀⠀⠀⠀⠀⠰⠁⠀⠣", "⠀⠀⠀⠀⠀⡇\n⠀⠀⠀⠉⠉⡏⠉⠁⠀⠀⠀⢀⣤⣤⣤⣀⠀⠀⠀⠀⠀⠀⠀⢀⣤⡄\n⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⢰⣿⠟⠛⠿⢿⣷⣤⣀⣀⣀⣤⣴⠟⠋\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣧⠀⠀⠀⠀⠀⠉⠉⠉⣡⠞⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠂⠀⠀⠀⠀⣠⠞⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⣩⠟⠉⠉⠉⠉⠁\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠁⠀⠀⠀⢀⣀\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠁⠀⠀⠀⠀⠀⠀⠉⢷⡄\n⠀⠀⠀⠀⠀⠀⠀⢀⣠⡾⠗⠚⠛⠛⢿⣶⣦⣤⣀⣠⣿⠇\n⠀⠀⡀⠀⠀⣄⡸⠟⠃⠀⠀⠀⠀⠀⠀⠈⠛⠿⠿⠿⠋⠀⠀⠀⠀⢀⣠⣇⣀\n⠀⠀⠘⢤⡀⠀⠘⡄⠀⠀⡔⠒⠢⢄⠀⠀⠀⠀⡠⠔⠊⠙⡄⠀⢠⠃⠀⠇⡠⠎⠁\n⠀⠀⠀⠀⠈⠑⠒⠚⠤⢴⠅⠀⠀⠀⣉⣢⣔⣉⠀⠀⠀⡰⠥⠤⠜⠒⠊⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠓⠒⠒⢊⠝⠀⠀⠣⡉⠉⠉\n⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠎⠀⠀⠀⠀⠑⠄"]],el=id=>document.getElementById(id),panel=el('lace');
+ let tag=0,version=4;
+ function options(id,labels,value,change){
+ const box=el(id);box.replaceChildren();
+ labels.forEach((label,i)=>{
+ const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(i===value));
+ b.onclick=()=>{change(i);render();box.children[i].focus({preventScroll:true})};box.append(b)
+ })
+ }
+ function render(){
+ el('laceTitle').textContent=jp?'ドット絵ギャラリー':'Dot Art Gallery';
+ if(!panel.open)return;
+ options('laceSizes',jp?['ミニ・横16文字','繊細・横32文字']:['Mini · 16','Fine · 32'],version-3,i=>version=i+3);
+ options('laceFilters',jp?['全部','リボン','猫','バラ','蝶々','A–Z']:['All','Bows','Cats','Roses','Wings','A–Z'],tag,i=>tag=i);
+ el('laceTip').textContent=jp?'絵をタップしてコピー。トークにはミニがおすすめ。':'Tap to copy. Try Mini for messages.';
+ const grid=el('laceGrid');grid.replaceChildren();
+ entries.filter(e=>!tag||e[0]===tag).forEach(e=>{
+ const text=e[version],rows=text.split('\n'),name=e[jp?2:1],side=version===3?32:64;
+ const card=document.createElement('article'),b=document.createElement('button'),c=document.createElement('canvas');
+ c.width=c.height=360;
+ const ctx=c.getContext('2d'),pitch=320/side;
+ ctx.fillStyle='#043826';
+ rows.forEach((row,y)=>[...row].forEach((ch,x)=>{
+ const n=ch.charCodeAt(0)-10240;
+ [1,8,2,16,4,32,64,128].forEach((v,j)=>{
+ if(n&v){ctx.beginPath();ctx.arc(20+(x*2+j%2+.5)*pitch,180+(y*4+(j>>1)+.5-rows.length*2)*pitch,pitch*.36,0,Math.PI*2);ctx.fill()}
+ })
+ }));
+ const label=document.createElement('span'),action=document.createElement('span');
+ label.className='label';label.textContent=name;action.className='action';action.textContent=jp?'コピー':'Copy';
+ b.append(c,label,action);
+ b.onclick=async()=>{
+ try{await navigator.clipboard.writeText(text);notify(jp?'コピーしました ♡':'Copied! ♡')}
+ catch{const box=card.querySelector('textarea')||document.createElement('textarea');box.readOnly=true;box.wrap='off';box.value=text;box.setAttribute('aria-label',name);card.append(box);box.focus();box.select();notify(jp?'選択した文字をコピーしてね':'Copy the selected text')}
+ };
+ card.append(b);grid.append(card);
+ })
+ }
+ panel.ontoggle=()=>{if(panel.open){el('dots').open=el('letters').open=false;render()}};
+ return render;
+})();
+
 language(jp);
 const analyticsChoice=load(choiceKey);
-privacyPanel.hidden=['yes','no'].includes(analyticsChoice);
+privacyPanel.hidden=choiceLater()||['yes','no'].includes(analyticsChoice);
+spaceForChoice();
 if(analyticsChoice==='yes')startAnalytics();
+function syncConsent(){
+ const v=load(choiceKey);
+ privacyPanel.hidden=choiceLater()||v==='yes'||v==='no';
+ if(v==='yes')startAnalytics();
+ else if(analyticsActive){window['ga-disable-'+measurementId]=true;location.reload()}
+}
+window.addEventListener('storage',e=>{if(e.key===choiceKey||e.key===null)syncConsent()});
+window.addEventListener('pageshow',e=>{if(e.persisted)syncConsent()});
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7eeaf29f2b8f4784a615e02ed12dad1f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
